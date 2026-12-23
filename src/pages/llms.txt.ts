@@ -1,5 +1,5 @@
 import { guides } from '../data/guides'; import { monitors, parts, type Monitor } from '../data/products'; import { CHECKED, CONTACT_EMAIL } from '../data/config'; import { abs } from '../lib/schema';
-import { plan, needDepth, FLIGHT, GAP } from '../lib/plan';
+import { plan, needDepth, fullDepth, FLIGHT, GAP, SWING } from '../lib/plan';
 // Every figure comes from products.ts and plan.ts, so this file can never disagree with the pages.
 const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 const g = (slug: string) => abs(`/guides/${slug}/`), end = (s: string) => s.replace(/\.$/, '');
@@ -12,11 +12,11 @@ const monitor = (m: Monitor) => `### ${m.name}
 
 - Price: ${usd(m.price)}${m.priceNote ? ` (${m.priceNote})` : ''}
 - Type and position: ${m.tech}, ${m.unitFt.toLowerCase()}${m.place === 'behind' ? ' the ball' : ''}
-- Minimum depth we plan for: ${needDepth(m, 'net')} ft with a net, ${needDepth(m, 'screen')} ft with a screen
+- Depth for a full swing: ${fullDepth(m, 'net')} ft with a net, ${fullDepth(m, 'screen')} ft with a screen. Least we accept: ${needDepth(m, 'net')} ft and ${needDepth(m, 'screen')} ft
 - Room listed by a maker or retailer: ${m.room}
 - Use: ${m.use}. Battery or power: ${m.power}. Display: ${m.display}
 - Golf balls: ${m.balls}
-- GSPro: ${m.gspro === 'Check first' ? 'official support not confirmed, ask the maker first' : m.gspro.toLowerCase()}
+- GSPro: ${m.gspro === 'Yes' ? 'on the GSPro supported list' : m.gspro.toLowerCase()}
 - Plans: ${m.planNote}
 - Good: ${m.good}
 - Watch for: ${m.catch}
@@ -36,10 +36,10 @@ Recommendations are based on published specifications and prices, not hands-on t
 ## Room size: key facts
 
 - Ceiling: 9 ft is the usual minimum, and 10 ft suits most golfers with a driver. Under 9 ft, test every club slowly first. [Low ceiling guide](${g('golf-simulator-low-ceiling')})
-- Depth for units behind the ball: distance behind the ball + ball flight (${FLIGHT.net} ft to a net, ${FLIGHT.screen} ft to a screen) + a ${GAP} ft gap behind the net or screen.
-- Depth for units beside the ball: about ${needDepth(monitors.find((m) => m.place === 'beside')!, 'net')} ft with a net and ${needDepth(monitors.find((m) => m.place === 'beside')!, 'screen')} ft with a screen.
-- Width: the ${parts.enc8.name} ${parts.enc8.note.toLowerCase()}. The ${parts.enc10.name} ${parts.enc10.note.toLowerCase()}.
-- These are minimums. More room is better.
+- Depth: a ${GAP} ft gap behind the net or screen + ball flight (${FLIGHT.net} ft to a net, ${FLIGHT.screen} ft to a screen) + space behind the ball.
+- Space behind the ball: ${SWING.full} ft for a full swing. Under ${SWING.tight} ft we rule the room out. Units that sit behind the ball may need more.
+- Width: 10 ft or more for one golfer, and about 14 ft for right- and left-handed players together.
+- ${parts.enc8.name}: ${parts.enc8.note.toLowerCase()}. ${parts.enc10.name}: ${parts.enc10.note.toLowerCase()}.
 
 ## Common questions
 
@@ -47,7 +47,7 @@ Recommendations are based on published specifications and prices, not hands-on t
 First-year totals with a new launch monitor and a hitting mat run from ${range(net)} with a net, and from ${range(screen)} with an enclosure, screen and projector. These use regular prices and include a yearly plan only where our planner counts one. A PC (we allow ${usd(parts.pc.price)}) is included only for units that require one. [Cost guide](${g('golf-simulator-cost')})
 
 **Which launch monitors fit a short room?**
-Units that sit beside the ball need less depth: ${names((m) => m.place === 'beside')}. [Garage guide](${g('garage-golf-simulator')})
+Units that sit beside the ball can work in a room too short for radar, but the golfer still needs space to swing: ${names((m) => m.place === 'beside')}. [Garage guide](${g('garage-golf-simulator')})
 
 **Which launch monitors need a long room?**
 Units that sit behind the ball: ${monitors.filter((m) => m.place === 'behind').map((m) => `${m.name} (${needDepth(m, 'net')} ft with a net, ${needDepth(m, 'screen')} ft with a screen)`).join(', ')}.
@@ -59,7 +59,7 @@ At regular prices: ${[...monitors].sort((a, b) => a.price - b.price).slice(0, 3)
 ${names((m) => !m.indoorOnly)}. [Portable launch monitor guide](${g('best-portable-golf-launch-monitor')})
 
 **Which ones work with GSPro?**
-Yes: ${names((m) => m.gspro === 'Yes')}. With a paid plan: ${names((m) => m.gspro === 'With paid plan')}. For the others we could not confirm official support. GSPro itself costs ${parts.gspro.note}.
+Yes: ${names((m) => m.gspro === 'Yes')}. With a paid plan: ${names((m) => m.gspro === 'With paid plan')}. Not supported: ${names((m) => m.gspro === 'Not supported')}. GSPro itself costs ${parts.gspro.note}.
 
 **Which ones need special golf balls?**
 ${monitors.filter((m) => m.balls !== 'Any').map((m) => `${m.name}: ${m.balls.charAt(0).toLowerCase() + m.balls.slice(1)}`).join('. ')}.

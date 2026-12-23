@@ -1,14 +1,13 @@
 ---
-// Which units fit at each room depth. Worked out from plan.ts, never typed by hand.
-import { monitors } from '../data/products'; import { needDepth } from '../lib/plan';
-const depths = [12, 13, 15, 16, 18, 20];
+// Room depth for each unit. Worked out from plan.ts, never typed by hand.
+import { monitors } from '../data/products'; import { needDepth, fullDepth } from '../lib/plan';
 const rows = [...monitors].sort((a, b) => needDepth(a, 'screen') - needDepth(b, 'screen') || a.price - b.price);
 ---
-<div class="scroll" tabindex="0" role="region" aria-label="Launch monitors that fit by room depth"><table class="fit">
-<thead><tr><th>Launch monitor</th>{depths.map((d) => <th class="n">{d} ft</th>)}</tr></thead>
-<tbody>{rows.map((m) => <tr><td class="who"><div><a href={`/launch-monitors/#${m.id}`}>{m.name}</a></div></td>{depths.map((d) => { const s = needDepth(m, 'screen') <= d, n = needDepth(m, 'net') <= d; return <td class:list={[s ? 'both' : n ? 'net' : 'none']}>{s ? 'Screen or net' : n ? 'Net only' : 'Too short'}</td>; })}</tr>)}</tbody>
+<div class="scroll" tabindex="0" role="region" aria-label="Room depth by launch monitor"><table class="fit">
+<thead><tr><th>Launch monitor</th><th>Net, at least</th><th>Net, full swing</th><th>Screen, at least</th><th>Screen, full swing</th></tr></thead>
+<tbody>{rows.map((m) => <tr><td class="who"><div><a href={`/launch-monitors/#${m.id}`}>{m.name}</a></div></td><td>{needDepth(m, 'net')} ft</td><td class="full">{fullDepth(m, 'net')} ft</td><td>{needDepth(m, 'screen')} ft</td><td class="full">{fullDepth(m, 'screen')} ft</td></tr>)}</tbody>
 </table></div>
-<p class="small">Minimum depths from our planner: 8 ft of ball flight to a net or 10 ft to a screen, a 1 ft gap, and the space each unit needs. Check height and width too.</p>
+<p class="small">Each figure adds a 1 ft gap, 8 ft of ball flight to a net or 10 ft to a screen, and the space behind the ball. “At least” leaves 4 ft for your swing, or the distance the unit needs if that is more. “Full swing” leaves 7 ft.</p>
 <style>
-.fit th.n,.fit td:not(.who){padding-left:10px;padding-right:10px;text-align:center}.fit td{font-size:14.5px}.fit td:not(.who){white-space:nowrap}.fit .both{background:#e3f3e8;color:#14512f;font-weight:600}.fit .net{background:#fdf1d8;color:#6b4700}.fit .none{color:#6a736e}
+.fit td:not(.who){white-space:nowrap;font-variant-numeric:tabular-nums}.fit .full{background:#e3f3e8;color:#14512f;font-weight:650}
 </style>

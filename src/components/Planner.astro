@@ -10,7 +10,7 @@ const thumbs = Object.fromEntries(await Promise.all(Object.entries(productPhotos
 <div class="nums">
 <label for="ceiling">Ceiling (ft)<input id="ceiling" type="number" inputmode="decimal" min="6" max="20" step="0.25" value="9" /></label>
 <label for="width">Width (ft)<input id="width" type="number" inputmode="decimal" min="6" max="40" step="0.25" value="12" /></label>
-<label for="depth">Depth (ft)<input id="depth" type="number" inputmode="decimal" min="8" max="50" step="0.25" value="16" /></label>
+<label for="depth">Depth (ft)<input id="depth" type="number" inputmode="decimal" min="8" max="50" step="0.25" value="18" /></label>
 <label for="budget">Budget ($)<input id="budget" type="number" inputmode="numeric" min="500" max="50000" step="100" value="5000" /></label>
 </div>
 <fieldset><legend>Hit into</legend><label><input type="radio" name="setup" value="screen" checked /> Screen and projector</label><label><input type="radio" name="setup" value="net" /> Net</label></fieldset>
@@ -39,7 +39,7 @@ figure{margin:0;background:var(--room);color:#fff;padding:clamp(14px,2vw,28px);b
 </style>
 <script>
 import { links } from '../lib/links';
-import { plan, ceilingNote, FLIGHT, GAP, type Option, type Room } from '../lib/plan';
+import { plan, ceilingNote, swingNote, FLIGHT, GAP, type Option, type Room } from '../lib/plan';
 const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
 type Pic = [string, string, string];
 const fill = (im: HTMLImageElement, [src, set, sizes]: Pic) => { im.loading = 'lazy'; im.decoding = 'async'; im.sizes = sizes; im.srcset = set; im.src = src; };
@@ -85,7 +85,7 @@ function option(o: Option, r: Room) {
 function update() {
   const r = read(), all = plan(r), fit = all.filter((o) => o.fits), good = fit.filter((o) => o.inBudget), show = good.length ? good : fit.slice(0, 2), note = ceilingNote(r.ceiling);
   draw(r, show[0]);
-  $('#verdict').textContent = `${note.text} ${fit.length ? `${fit.length} of ${all.length} launch monitors fit this room and your choices, and ${good.length || 'none'} ${good.length === 1 ? 'stays' : 'stay'} within ${usd(r.budget)}.` : 'No setup we list fits this room. Try a net or a deeper space.'}`;
+  $('#verdict').textContent = `${note.text} ${swingNote(r)} ${fit.length ? `${fit.length} of ${all.length} launch monitors fit this room and your choices, and ${good.length || 'none'} ${good.length === 1 ? 'stays' : 'stay'} within ${usd(r.budget)}.` : 'No setup we list fits this room. See the reasons below.'}`;
   const out = $('#results'); out.textContent = '';
   if (show.length) { out.append(el('h2', '', good.length ? 'Setups that fit your room and budget' : 'Nothing fits your budget yet. These come closest'), el('p', 'small', 'Cheapest first. Prices were checked on December 23, 2026 and leave out tax, shipping, flooring and wiring. Store links may earn us a commission. A gaming PC is a $1,000 allowance.')); const box = el('div', 'opts'); show.forEach((o) => box.append(option(o, r))); out.append(box); }
   const rest = all.filter((o) => !show.includes(o));

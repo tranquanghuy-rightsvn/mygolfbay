@@ -1,5 +1,5 @@
 ---
-import { byId } from '../data/products'; import { needDepth, FLIGHT } from '../lib/plan'; import { links } from '../lib/links'; import Buy from './Buy.astro'; import Scene from './Scene.astro'; import Video from './Video.astro'; import ProductPhoto from './ProductPhoto.astro';
+import { byId } from '../data/products'; import { needDepth, fullDepth, FLIGHT } from '../lib/plan'; import { links } from '../lib/links'; import Buy from './Buy.astro'; import Scene from './Scene.astro'; import Video from './Video.astro'; import ProductPhoto from './ProductPhoto.astro';
 const { id, label, setup = 'net' } = Astro.props as { id: string; label: string; setup?: 'net' | 'screen' };
 const m = byId(id), usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US'), need = needDepth(m, setup);
 const behind = m.place === 'behind';
@@ -7,7 +7,7 @@ const behind = m.place === 'behind';
 const spec = { depth: 18, setup, flight: behind ? FLIGHT[setup] : setup === 'net' ? 8 : 10, monitor: { place: m.place, ft: m.behindFt }, total: behind ? `${need} ft in all` : undefined, font: 34 } as const;
 ---
 <section class="pick" id={id}>
-<div class="pick-draw"><ProductPhoto id={id} /><Scene spec={spec} alt={`${m.name} in an 18 ft deep room: ${m.unitFt.toLowerCase()}`} /><p>{behind ? `Needs at least ${need} ft of depth with a ${setup}.` : `Sits beside the ball. Plan on ${need} ft of depth or more.`}</p></div>
+<div class="pick-draw"><ProductPhoto id={id} /><Scene spec={spec} alt={`${m.name} in an 18 ft deep room: ${m.unitFt.toLowerCase()}`} /><p>{behind ? `Needs at least ${need} ft of depth with a ${setup}.` : `Sits beside the ball. Allow ${fullDepth(m, setup)} ft of depth with a ${setup} for a full swing, or ${need} ft at the least.`}</p></div>
 <div class="pick-body"><p class="pick-label">{label}</p><h3>{m.name}</h3><p class="pick-price">{usd(m.price)}{m.priceNote && <small> {m.priceNote}</small>}</p><slot />
 <ul class="yesno"><li class="yes">{m.good}</li><li class="no">{m.catch}</li></ul><Video id={id} /></div>
 <dl class="facts"><div><dt>Suggested room</dt><dd>{m.room}</dd></div><div><dt>Balls</dt><dd>{m.balls}</dd></div><div><dt>Screen</dt><dd>{m.display}</dd></div><div><dt>GSPro</dt><dd>{m.gspro}</dd></div></dl>

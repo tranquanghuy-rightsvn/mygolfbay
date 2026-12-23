@@ -1,8 +1,8 @@
 // Sources shown in the folded list at the end of each guide.
 export const sources: Record<string, [string, string][]> = {
- "golf-net-with-mat": [["Spornia: SPG-7", "https://spornia.com/products/spg-7-golf-practice-net"], ["Scheels: Spornia SPG-7", "https://www.scheels.com/p/spornia-spg-7-standard-edition-golf-practice-net/767223-SPG-7"], ["The Net Return: net sizes and prices", "https://thenetreturn.com/products/pro-series-v2-golf-net"], ["The Net Return: net collection", "https://thenetreturn.com/collections/golf-nets"], ["Worldwide Golf Shops: GoSports PRO mat", "https://www.worldwidegolfshops.com/gosports-pro-5-x-4-ft-golf-hitting-mat-10540633/p"]],
- "golf-simulator-software": [["GSPro: price, courses and PC requirements", "https://gsprogolf.com/"], ["E6 Golf: plans and engine comparison", "https://e6golf.com/"], ["Awesome Golf: pricing", "https://awesome-golf.com/pricing"], ["Awesome Golf: devices and launch monitors", "https://awesome-golf.com/"]],
- "golf-simulator-bay": [
+ "golf-net-with-mat": [["Shop Indoor Golf: space requirements", "https://support.shopindoorgolf.com/en-US/what-are-the-space-requirements-for-a-golf-simulator-1126560"], ["Spornia: SPG-7", "https://spornia.com/products/spg-7-golf-practice-net"], ["Scheels: Spornia SPG-7", "https://www.scheels.com/p/spornia-spg-7-standard-edition-golf-practice-net/767223-SPG-7"], ["The Net Return: net sizes and prices", "https://thenetreturn.com/products/pro-series-v2-golf-net"], ["The Net Return: net collection", "https://thenetreturn.com/collections/golf-nets"], ["Worldwide Golf Shops: GoSports PRO mat", "https://www.worldwidegolfshops.com/gosports-pro-5-x-4-ft-golf-hitting-mat-10540633/p"]],
+ "golf-simulator-software": [["GSPro: Garmin R10 guide", "https://gspro.gitbook.io/gspro-knowledge-base/setup-and-installation/garmin-approach-r10-connection-guide"], ["GSPro: Foresight and Bushnell guide", "https://gspro.gitbook.io/gspro-knowledge-base/setup-and-installation/foresight-sports-and-bushnell-launch-pro-guide"], ["GSPro: price, courses and PC requirements", "https://gsprogolf.com/"], ["E6 Golf: plans and engine comparison", "https://e6golf.com/"], ["Awesome Golf: pricing", "https://awesome-golf.com/pricing"], ["Awesome Golf: devices and launch monitors", "https://awesome-golf.com/"]],
+ "golf-simulator-bay": [["Shop Indoor Golf: space requirements", "https://support.shopindoorgolf.com/en-US/what-are-the-space-requirements-for-a-golf-simulator-1126560"], ["BenQ: projector mounting options", "https://www.benq.com/en-us/knowledge-center/knowledge/what-is-the-best-place-to-mount-a-golf-simulator-projector.html"], 
   ["Shop Indoor Golf: SIG10 size and room advice", "https://shopindoorgolf.com/products/sig10-golf-simulator-enclosure"],
   ["Shop Indoor Golf: launch monitor placement and room chart", "https://support.shopindoorgolf.com/en-US/launch-monitor-placement-1148576"],
   ["Square Golf: Home Edition", "https://squaregolf.com/pages/launch-monitors-he"],
@@ -61,7 +61,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://shopindoorgolf.com/"
   ]
  ],
- "best-golf-launch-monitor": [
+ "best-golf-launch-monitor": [["Shop Indoor Golf: space requirements", "https://support.shopindoorgolf.com/en-US/what-are-the-space-requirements-for-a-golf-simulator-1126560"], ["GSPro: supported launch monitors", "https://gsprogolf.com/"], 
   [
    "Shop Indoor Golf: launch monitor placement and room chart",
    "https://support.shopindoorgolf.com/en-US/launch-monitor-placement-1148576"
@@ -99,7 +99,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://support.shopindoorgolf.com/en-US/what-are-the-new-changes-to-skytrak-software-2189136"
   ]
  ],
- "best-golf-simulator-for-home": [
+ "best-golf-simulator-for-home": [["Shop Indoor Golf: space requirements", "https://support.shopindoorgolf.com/en-US/what-are-the-space-requirements-for-a-golf-simulator-1126560"], ["GSPro: supported launch monitors", "https://gsprogolf.com/"], 
   [
    "Shop Indoor Golf: launch monitor placement and room chart",
    "https://support.shopindoorgolf.com/en-US/launch-monitor-placement-1148576"
@@ -137,7 +137,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://gsprogolf.com/"
   ]
  ],
- "best-projector-for-golf-simulator": [
+ "best-projector-for-golf-simulator": [["BenQ: projector mounting options", "https://www.benq.com/en-us/knowledge-center/knowledge/what-is-the-best-place-to-mount-a-golf-simulator-projector.html"], ["Carl’s Place: Optoma GT2000HDR", "https://shop.carlofet.com/optoma-gt2000hdr-golf-simulator-projector"], 
   [
    "ProjectorCentral: Optoma GT2000HDR",
    "https://www.projectorcentral.com/optoma-gt2000hdr.htm"
@@ -159,7 +159,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://shopindoorgolf.com/pages/how-much-space-do-you-need-for-a-golf-simulator-setup"
   ]
  ],
- "garage-golf-simulator": [
+ "garage-golf-simulator": [["Shop Indoor Golf: space requirements", "https://support.shopindoorgolf.com/en-US/what-are-the-space-requirements-for-a-golf-simulator-1126560"], 
   [
    "Shop Indoor Golf: golf simulator room dimensions",
    "https://shopindoorgolf.com/pages/how-much-space-do-you-need-for-a-golf-simulator-setup"
@@ -185,7 +185,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://shopindoorgolf.com/"
   ]
  ],
- "garmin-r10-vs-rapsodo-mlm2pro": [
+ "garmin-r10-vs-rapsodo-mlm2pro": [["GSPro: supported launch monitors", "https://gsprogolf.com/"], ["GSPro: Garmin R10 guide", "https://gspro.gitbook.io/gspro-knowledge-base/setup-and-installation/garmin-approach-r10-connection-guide"], ["GSPro: Rapsodo MLM2PRO guide", "https://gspro.gitbook.io/gspro-knowledge-base/setup-and-installation/rapsodo-mlm2pro-connection-guide"], 
   [
    "Garmin: Approach R10 owner’s manual",
    "https://www8.garmin.com/manuals/webhelp/GUID-E2BBF6BE-4276-436F-B697-59ABEFD61933/EN-US/Approach_R10_OM_EN-US.pdf"
@@ -207,7 +207,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://rapsodo.com/products/mlm2pro-golf-simulator"
   ]
  ],
- "golf-impact-screen": [
+ "golf-impact-screen": [["Shop Indoor Golf: space requirements", "https://support.shopindoorgolf.com/en-US/what-are-the-space-requirements-for-a-golf-simulator-1126560"], 
   [
    "Carl’s Place: screen comparison chart",
    "https://www.carlofet.com/compare-golf-screens"
@@ -285,7 +285,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://www8.garmin.com/manuals/webhelp/GUID-D31AA1A2-C026-46EB-9699-FA94F1E8AF0B/EN-US/GUID-0F0AA80D-2DFC-4B26-A0CF-2DC394E4015B.html"
   ]
  ],
- "square-golf-vs-garmin-r10": [
+ "square-golf-vs-garmin-r10": [["Shop Indoor Golf: space requirements", "https://support.shopindoorgolf.com/en-US/what-are-the-space-requirements-for-a-golf-simulator-1126560"], ["GSPro: supported launch monitors", "https://gsprogolf.com/"], ["GSPro: Garmin R10 guide", "https://gspro.gitbook.io/gspro-knowledge-base/setup-and-installation/garmin-approach-r10-connection-guide"], 
   [
    "Square Golf: Home Edition",
    "https://squaregolf.com/pages/launch-monitors-he"
@@ -359,7 +359,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://www.bushnellgolf.com/products/launch-monitors/launch-pro/"
   ]
  ],
- "garmin-r10-golf-simulator": [
+ "garmin-r10-golf-simulator": [["GSPro: supported launch monitors", "https://gsprogolf.com/"], ["GSPro: Garmin R10 guide", "https://gspro.gitbook.io/gspro-knowledge-base/setup-and-installation/garmin-approach-r10-connection-guide"], 
   [
    "Garmin: Approach R10 owner’s manual",
    "https://www8.garmin.com/manuals/webhelp/GUID-E2BBF6BE-4276-436F-B697-59ABEFD61933/EN-US/Approach_R10_OM_EN-US.pdf"
@@ -381,7 +381,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://support.shopindoorgolf.com/en-US/launch-monitor-placement-1148576"
   ]
  ],
- "rapsodo-mlm2pro": [
+ "rapsodo-mlm2pro": [["Shop Indoor Golf: space requirements", "https://support.shopindoorgolf.com/en-US/what-are-the-space-requirements-for-a-golf-simulator-1126560"], ["GSPro: Rapsodo MLM2PRO guide", "https://gspro.gitbook.io/gspro-knowledge-base/setup-and-installation/rapsodo-mlm2pro-connection-guide"], 
   [
    "Rapsodo: MLM2PRO product page",
    "https://rapsodo.com/products/mlm2pro-golf-simulator"
@@ -395,7 +395,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://rapsodo.com/pages/golf-subscriptions"
   ]
  ],
- "bushnell-launch-pro": [
+ "bushnell-launch-pro": [["Shop Indoor Golf: space requirements", "https://support.shopindoorgolf.com/en-US/what-are-the-space-requirements-for-a-golf-simulator-1126560"], 
   [
    "Bushnell Golf: Launch Pro plans and prices",
    "https://www.bushnellgolf.com/products/launch-monitors/launch-pro/"
@@ -439,7 +439,7 @@ export const sources: Record<string, [string, string][]> = {
    "https://shopindoorgolf.com/collections/skytrak-golf-simulators"
   ]
  ],
- "golf-simulator-enclosure": [
+ "golf-simulator-enclosure": [["Shop Indoor Golf: space requirements", "https://support.shopindoorgolf.com/en-US/what-are-the-space-requirements-for-a-golf-simulator-1126560"], 
   [
    "Shop Indoor Golf: SIG8 enclosure",
    "https://shopindoorgolf.com/products/sig8-golf-simulator-enclosure"
