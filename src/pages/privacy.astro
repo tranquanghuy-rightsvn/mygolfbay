@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import { crumbs } from '../lib/schema';
+import Base from '../layouts/Base.astro'; import { crumbs } from '../lib/schema'; import { CONTACT_EMAIL } from '../data/config';
 ---
 <Base title="Privacy" description="What My Golf Bay stores in your browser, how it uses Google Analytics, and what happens when you play a video or follow a store link." schema={[crumbs(['Privacy', '/privacy/'])]}><div class="wrap" style="padding-top:28px"><article class="guide"><h1>Privacy</h1>
 <p class="lede">You do not need an account, and we do not ask for your name or email.</p>
@@ -8,4 +8,5 @@ import Base from '../layouts/Base.astro'; import { crumbs } from '../lib/schema'
 <h2>Hosting</h2><p>Cloudflare hosts this site. It processes technical data such as your IP address to deliver pages and block attacks.</p>
 <h2>Videos</h2><p>Product videos come from YouTube. Your browser loads the cover pictures from YouTube, which sends it your IP address. The player loads only when you press play, and YouTube’s privacy policy then applies.</p>
 <h2>Links to stores</h2><p>When you open a store, that store’s own privacy policy applies. It may set a cookie to record that you came from this site.</p>
+{CONTACT_EMAIL && <><h2>Contact</h2><p>Questions about privacy? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We use your address only to reply.</p></>}
 </article></div></Base>

@@ -14,6 +14,7 @@ for (const [f, h] of Object.entries(html)) {
   if (!img || !existsSync(`${D}${img}`)) bad.push(`${f}: missing share image`); if (page !== '/404.html' && !/ld\+json/.test(h)) bad.push(`${f}: no structured data`);
   for (const [, j] of h.matchAll(/ld\+json">(.*?)<\/script>/gs)) try { JSON.parse(j); } catch { bad.push(`${f}: bad JSON-LD`); }
   for (const [a, u] of h.matchAll(/<a [^>]*?href="([^"]*)"[^>]*>/g)) {
+    if (u.startsWith('mailto:')) { if (!/^mailto:[^@\s]+@mygolfbay\.com$/.test(u)) bad.push(`${f}: unexpected email ${u}`); continue; }
     if (u.startsWith('http')) { if (/amazon\.com/.test(u) && !/sponsored/.test(a)) bad.push(`${f}: Amazon link without rel=sponsored`); continue; }
     const [p, id] = u.split('#'), target = p ? file(p) : f;
     if (!existsSync(target)) bad.push(`${f}: broken link ${u}`); else if (id && !readFileSync(target, 'utf8').includes(`id="${id}"`)) bad.push(`${f}: missing anchor ${u}`);
