@@ -2,12 +2,190 @@
 
 > A free planner and buying guides for home golf simulators in the United States. Enter a ceiling height, room size and budget, and the planner draws the bay to scale and lists the equipment that fits.
 
-Recommendations are based on published specifications and prices, not hands-on testing. Prices and specs were checked December 23, 2026. Some store links may earn a commission.
+Recommendations are based on published specifications and prices, not hands-on testing. Prices are in US dollars, were checked December 23, 2026, and leave out tax and shipping. They change often, so confirm them with the seller. Some store links may earn a commission, which does not change the order of results.
 
 ## Tools
 
-- [Bay planner](https://mygolfbay.com/): room fit, parts list and total cost
-- [Launch monitor comparison](https://mygolfbay.com/launch-monitors/): Garmin Approach R10, Square Golf Home Edition, Rapsodo MLM2PRO, FlightScope Mevo Gen2, Uneekor EYE MINI LITE, SkyTrak ST MAX, Bushnell Launch Pro, Garmin Approach R50, Foresight GC3
+- [Bay planner](https://mygolfbay.com/): enter room size and budget to get a to-scale drawing, a parts list and the total cost. Free, no account.
+- [Launch monitor comparison](https://mygolfbay.com/launch-monitors/): 9 units side by side on price, room, power, golf balls and yearly plans
+
+## Room size: key facts
+
+- Ceiling: 9 ft is the usual minimum, and 10 ft suits most golfers with a driver. Under 9 ft, test every club slowly first. [Low ceiling guide](https://mygolfbay.com/guides/golf-simulator-low-ceiling/)
+- Depth for units behind the ball: distance behind the ball + ball flight (8 ft to a net, 10 ft to a screen) + a 1 ft gap behind the net or screen.
+- Depth for units beside the ball: about 12 ft with a net and 13 ft with a screen.
+- Width: the SIG8 enclosure and screen needs 8 ft 4 in of width. The SIG10 enclosure and screen needs 10 ft 10 in of width, plus a small gap.
+- These are minimums. More room is better.
+
+## Common questions
+
+**How much does a home golf simulator cost?**
+First-year totals with a new launch monitor and a hitting mat run from $1,070 (Garmin Approach R10) to $7,469 (Foresight GC3) with a net, and from $3,439 (Garmin Approach R10) to $9,838 (Foresight GC3) with an enclosure, screen and projector. These use regular prices and include a yearly plan only where our planner counts one. A PC (we allow $1,000) is included only for units that require one. [Cost guide](https://mygolfbay.com/guides/golf-simulator-cost/)
+
+**Which launch monitors fit a short room?**
+Units that sit beside the ball need less depth: Square Golf Home Edition, Uneekor EYE MINI LITE, SkyTrak ST MAX, Bushnell Launch Pro, Garmin Approach R50, Foresight GC3. [Garage guide](https://mygolfbay.com/guides/garage-golf-simulator/)
+
+**Which launch monitors need a long room?**
+Units that sit behind the ball: Garmin Approach R10 (15 ft with a net, 17 ft with a screen), Rapsodo MLM2PRO (15.5 ft with a net, 17.5 ft with a screen), FlightScope Mevo Gen2 (17 ft with a net, 19 ft with a screen).
+
+**What is the cheapest launch monitor in this comparison?**
+At regular prices: Garmin Approach R10 at $599.99, then Square Golf Home Edition at $699, then Rapsodo MLM2PRO at $699.99. Sales can change the order. [Budget guide](https://mygolfbay.com/guides/best-budget-golf-simulator/)
+
+**Which ones can also be used outdoors?**
+Garmin Approach R10, Rapsodo MLM2PRO, FlightScope Mevo Gen2, SkyTrak ST MAX, Bushnell Launch Pro, Garmin Approach R50, Foresight GC3. [Portable launch monitor guide](https://mygolfbay.com/guides/best-portable-golf-launch-monitor/)
+
+**Which ones work with GSPro?**
+Yes: Square Golf Home Edition, Rapsodo MLM2PRO, FlightScope Mevo Gen2. With a paid plan: Uneekor EYE MINI LITE, Bushnell Launch Pro. For the others we could not confirm official support. GSPro itself costs $250 a year before tax.
+
+**Which ones need special golf balls?**
+Square Golf Home Edition: marked balls required. Rapsodo MLM2PRO: any, but spin needs marked RPT balls. FlightScope Mevo Gen2: any (marked balls or stickers for best indoor spin).
+
+## Launch monitors
+
+### Garmin Approach R10
+
+- Price: $599.99
+- Type and position: Radar, 6 to 8 ft behind the ball
+- Minimum depth we plan for: 15 ft with a net, 17 ft with a screen
+- Room listed by a maker or retailer: 10 ft high, 15 ft wide, 18 ft deep
+- Use: Indoor and outdoor. Battery or power: Up to 10 hours. Display: Phone app
+- Golf balls: Any
+- GSPro: official support not confirmed, ask the maker first
+- Plans: Virtual courses need a Garmin Golf membership: $9.99 a month or $99.99 a year.
+- Good: The longest battery here and a price that leaves money for a mat and net.
+- Watch for: It needs a long room: 6 to 8 ft behind the ball plus at least 8 ft of ball flight.
+- Full build, first year: $1,070 with a net, $3,439 with a screen and projector
+- Details: https://mygolfbay.com/guides/garmin-r10-golf-simulator/
+
+### Square Golf Home Edition
+
+- Price: $699
+- Type and position: Camera, about 16 in to the side
+- Minimum depth we plan for: 12 ft with a net, 13 ft with a screen
+- Room listed by a maker or retailer: 9 ft high, 10 ft wide, 12 ft deep
+- Use: Indoor. Battery or power: 8 hours. Display: Phone, tablet or PC
+- Golf balls: Marked balls required
+- GSPro: yes
+- Plans: No subscription. Course play uses credits, and 1,000 come with the unit.
+- Good: The cheapest camera unit here, and it fits a short room.
+- Watch for: Indoor only, and you must hit its marked balls.
+- Full build, first year: $1,169 with a net, $3,538 with a screen and projector
+- Details: https://mygolfbay.com/guides/square-golf-vs-garmin-r10/
+
+### Rapsodo MLM2PRO
+
+- Price: $699.99
+- Type and position: Radar + camera, 6.5 to 8.5 ft behind the ball
+- Minimum depth we plan for: 15.5 ft with a net, 17.5 ft with a screen
+- Room listed by a maker or retailer: 10 ft high, 15 ft wide, 18 ft deep
+- Use: Indoor and outdoor. Battery or power: Not confirmed. Display: Phone app
+- Golf balls: Any, but spin needs marked RPT balls
+- GSPro: yes
+- Plans: The Core membership is $199.99 a year. Rapsodo had the unit at $549.99 when we checked.
+- Good: Works with GSPro, E6 Connect and Awesome Golf at an entry price.
+- Watch for: Budget for the yearly membership, and for 14 to 15 ft of clear length.
+- Full build, first year: $1,370 with a net, $3,739 with a screen and projector
+- Details: https://mygolfbay.com/guides/rapsodo-mlm2pro/
+
+### FlightScope Mevo Gen2
+
+- Price: $1,299
+- Type and position: Radar + camera, 8 ft behind the ball
+- Minimum depth we plan for: 17 ft with a net, 19 ft with a screen
+- Room listed by a maker or retailer: 9 ft high, 13 ft wide, 19 ft deep (listed for the earlier Mevo+)
+- Use: Indoor and outdoor. Battery or power: 6 hours. Display: Phone, tablet or PC
+- Golf balls: Any (marked balls or stickers for best indoor spin)
+- GSPro: yes
+- Plans: No required subscription. Eight E6 courses are included.
+- Good: No yearly fee, and right- and left-handed players can swap without moving it.
+- Watch for: FlightScope asks for about 16 ft of length before any gap behind the screen.
+- Full build, first year: $1,769 with a net, $4,138 with a screen and projector
+- Details: https://mygolfbay.com/launch-monitors/
+
+### Uneekor EYE MINI LITE
+
+- Price: $1,999
+- Type and position: Camera, about 16 in to the side
+- Minimum depth we plan for: 12 ft with a net, 13 ft with a screen
+- Room listed by a maker or retailer: 9 ft high, 14 ft wide, 18 ft deep (listed for the EYE MINI)
+- Use: Indoor only. Battery or power: Not stated by Uneekor. Display: PC required
+- Golf balls: Any
+- GSPro: with paid plan
+- Plans: The free tier covers data and a range. GSPro needs the $299 a year Pro+ plan, which includes the first year of GSPro.
+- Good: 19 data points from two infrared cameras, with no marked balls.
+- Watch for: It is tied to an indoor PC setup.
+- Full build, first year: $3,469 with a net, $5,838 with a screen and projector
+- Details: https://mygolfbay.com/launch-monitors/
+
+### SkyTrak ST MAX
+
+- Price: $2,995 (often discounted)
+- Type and position: Radar + camera, beside the ball
+- Minimum depth we plan for: 12 ft with a net, 13 ft with a screen
+- Room listed by a maker or retailer: 9 to 10 ft high, 12 ft wide, 17 ft deep
+- Use: Indoor and outdoor. Battery or power: 4 to 5 hours. Display: Tablet or PC
+- Golf balls: Any
+- GSPro: official support not confirmed, ask the maker first
+- Plans: The range is free. Course play starts with the Core Foresight plan at $299.99 a year.
+- Good: SkyTrak listed it at $1,695 when we checked, far below its regular price.
+- Watch for: There is no official GSPro support, so plan to use SkyTrak’s own courses.
+- Full build, first year: $3,765 with a net, $6,134 with a screen and projector
+- Details: https://mygolfbay.com/guides/skytrak-golf-simulator/
+
+### Bushnell Launch Pro
+
+- Price: $2,999.99
+- Type and position: Camera, about 2 ft to the side
+- Minimum depth we plan for: 12 ft with a net, 13 ft with a screen
+- Room listed by a maker or retailer: 7 ft high, 6 ft wide, 14 ft deep (listed for the indoor LPi; allow more to swing)
+- Use: Indoor and outdoor. Battery or power: 5 to 7 hours. Display: PC for simulator play
+- Golf balls: Any
+- GSPro: with paid plan
+- Plans: Course play needs Silver ($199 a year) plus a Course Pass ($295 a year). GSPro needs the $599 a year Gold plan.
+- Good: Three cameras with ball and club data. Bushnell had it at $2,495 when we checked.
+- Watch for: Club data and course play both need a yearly plan.
+- Full build, first year: $3,964 with a net, $6,333 with a screen and projector
+- Details: https://mygolfbay.com/guides/bushnell-launch-pro/
+
+### Garmin Approach R50
+
+- Price: $4,999.99
+- Type and position: Camera, about 1.5 ft to the side
+- Minimum depth we plan for: 12 ft with a net, 13 ft with a screen
+- Room listed by a maker or retailer: 9 ft high, 13 ft wide, 16 ft deep
+- Use: Indoor and outdoor. Battery or power: Up to 4 hours. Display: Built-in 10-inch touchscreen
+- Golf balls: Any
+- GSPro: official support not confirmed, ask the maker first
+- Plans: Virtual courses need a Garmin Golf membership: $9.99 a month or $99.99 a year.
+- Good: The simulator runs on the unit, so you can start without a PC.
+- Watch for: The shortest battery here, so plan for an outlet nearby.
+- Full build, first year: $5,470 with a net, $7,839 with a screen and projector
+- Details: https://mygolfbay.com/launch-monitors/
+
+### Foresight GC3
+
+- Price: $6,999 (sale versions advertised from $3,999)
+- Type and position: Camera, about 2 ft to the side
+- Minimum depth we plan for: 12 ft with a net, 13 ft with a screen
+- Room listed by a maker or retailer: 9 ft high, 10 ft wide, 12 ft deep
+- Use: Indoor and outdoor. Battery or power: 5 to 7 hours. Display: Built-in touchscreen
+- Golf balls: Any
+- GSPro: official support not confirmed, ask the maker first
+- Plans: Software plans change. Ask what is included with the unit.
+- Good: Three cameras and one of the smallest recommended rooms on this list.
+- Watch for: The most expensive unit here at its regular price.
+- Full build, first year: $7,469 with a net, $9,838 with a screen and projector
+- Details: https://mygolfbay.com/launch-monitors/
+
+## Other equipment in our builds
+
+- Spornia SPG-7 net: $329.99. Freestanding practice net.
+- SIG8 enclosure and screen: $1,349.99. Needs 8 ft 4 in of width.
+- SIG10 enclosure and screen: $1,499.99. Needs 10 ft 10 in of width, plus a small gap.
+- Optoma GT2000HDR projector: $1,199. 1080p laser, 3,500 lumens, 0.496:1 throw.
+- GoSports PRO 5 x 4 ft mat: $139.99. Basic turf mat with three rubber tees.
+- Windows gaming PC: $1,000. Our allowance for a GTX 3060-class PC, not a quoted price.
+- GSPro, first year: $250. $250 a year before tax.
 
 ## Guides
 
@@ -32,6 +210,7 @@ Recommendations are based on published specifications and prices, not hands-on t
 
 ## About
 
-- [About and method](https://mygolfbay.com/about/)
+- [About and method](https://mygolfbay.com/about/): how the planner works out fit, order and price
 - [Affiliate disclosure](https://mygolfbay.com/affiliate-disclosure/)
 - [Privacy](https://mygolfbay.com/privacy/)
+- Contact: hello@mygolfbay.com
