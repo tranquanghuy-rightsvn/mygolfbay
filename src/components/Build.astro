@@ -1,0 +1,12 @@
+---
+import { plan, type Room } from '../lib/plan'; import { links } from '../lib/links'; import ProductPhoto from './ProductPhoto.astro'; import { productPhotos } from '../data/product-photos';
+const { id, room = {}, title } = Astro.props as { id: string; room?: Partial<Room>; title?: string };
+const o = plan({ ceiling: 9, width: 12, depth: 18, budget: 1e6, setup: 'screen', gspro: false, hasPc: false, outdoor: false, ...room }).find((x) => x.monitor.id === id);
+if (!o) throw new Error('No build for ' + id);
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+const colors: Record<string, string> = { net: '#2b7fb8', enc8: '#2b7fb8', enc10: '#2b7fb8', projector: '#d99a1c', mat: '#46ad64', pc: '#7a6a9e', gspro: '#8a938d', plan: '#8a938d' };
+---
+<div class="build"><p class="build-top"><span>{title ?? o.monitor.name}</span><strong>{usd(o.total)}</strong></p>
+<div class="bar" aria-hidden="true">{o.items.map((i) => <i style={`flex:${i.price};background:${colors[i.id] ?? '#ff5a36'}`} />)}</div>
+<ul>{o.items.map((i) => <li><i style={`background:${colors[i.id] ?? '#ff5a36'}`} aria-hidden="true" /><span class="pic">{productPhotos[i.id] && <ProductPhoto id={i.id} small />}</span><span>{i.id === 'plan' ? i.name : <a href={links(i.id).best} rel="sponsored nofollow noopener" target="_blank">{i.name}</a>}<small>{i.note}</small></span><b>{usd(i.price)}</b></li>)}</ul>
+<p class="build-foot">{o.yearly ? `${usd(o.yearly)} of this repeats every year.` : 'No yearly fee included.'}</p></div>

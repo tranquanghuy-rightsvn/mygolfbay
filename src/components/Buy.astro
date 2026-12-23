@@ -1,0 +1,6 @@
+---
+import { links } from '../lib/links';
+const { id } = Astro.props as { id: string };
+const { amazon, url, host } = links(id);
+---
+<span class="links">{amazon && <a class="btn" href={amazon} rel="sponsored nofollow noopener" target="_blank">See price on Amazon</a>}<a href={url} rel="sponsored nofollow noopener" target="_blank">{amazon ? `Details at ${host}` : `See it at ${host}`}</a></span>

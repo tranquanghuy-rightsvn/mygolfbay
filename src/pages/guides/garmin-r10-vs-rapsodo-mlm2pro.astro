@@ -1,0 +1,25 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import ProductPhoto from '../../components/ProductPhoto.astro';
+import Video from '../../components/Video.astro';
+import Bars from '../../components/Bars.astro';
+import Scene from '../../components/Scene.astro';
+import Buy from '../../components/Buy.astro';
+---
+<Guide title="Garmin R10 vs Rapsodo MLM2PRO: which should you buy?" description="Garmin Approach R10 or Rapsodo MLM2PRO? Compare price, room depth, yearly cost and software to pick the right one for home.">
+<section class="short"><h2>Short answer</h2><p>Buy the <strong>Garmin R10</strong> if you want the lower price and long battery life. Buy the <strong>Rapsodo MLM2PRO</strong> if you want listed GSPro support and camera data, and accept a yearly membership. If your room is under 15 ft deep, buy neither. Look at a camera unit that sits beside the ball.</p></section>
+<h2>Side by side</h2>
+<div class="duo"><ProductPhoto id="r10" /><ProductPhoto id="mlm2pro" /></div>
+<div class="duo"><Video id="r10" /><Video id="mlm2pro" /></div>
+<div class="scroll"><table><thead><tr><th></th><th>Garmin Approach R10</th><th>Rapsodo MLM2PRO</th></tr></thead><tbody><tr><td>Price seen</td><td>$599.99</td><td>$699.99</td></tr><tr><td>Technology</td><td>Radar</td><td>Radar and camera</td></tr><tr><td>Distance behind the ball</td><td>6 to 8 ft</td><td>6.5 to 8.5 ft</td></tr><tr><td>Ball to net</td><td>At least 8 ft</td><td>8 ft</td></tr><tr><td>Total depth with a 1 ft gap</td><td>15 ft</td><td>15.5 ft</td></tr><tr><td>Recommended room</td><td>10 x 15 x 18 ft</td><td>10 x 15 x 18 ft</td></tr><tr><td>Yearly membership</td><td>Optional, $99.99</td><td>About $200 for premium features</td></tr><tr><td>GSPro</td><td>Check before you buy</td><td>Listed as compatible</td></tr><tr><td>Battery</td><td>Up to 10 hours</td><td>Not confirmed</td></tr></tbody></table></div>
+<p class="small">Recommended rooms show height, width and depth, from Shop Indoor Golf.</p>
+<h2>Space: almost a tie</h2>
+<div class="duo"><Scene spec={{ depth: 18, setup: 'net', flight: 8, font: 34, monitor: { place: 'behind', ft: 6 }, total: '15 ft in all' }} alt="Garmin R10 room layout" caption="Garmin R10" /><Scene spec={{ depth: 18, setup: 'net', flight: 8, font: 34, monitor: { place: 'behind', ft: 6.5 }, total: '15.5 ft in all' }} alt="Rapsodo MLM2PRO room layout" caption="Rapsodo MLM2PRO" /></div><p>Both sit behind the ball and both need a long lane. The R10 can sit 6 inches closer. If your room is that tight, neither unit is comfortable.</p>
+<h2>Cost over three years</h2>
+<Bars items={[{ name: 'Garmin R10', value: 600, note: 'Without the optional membership' }, { name: 'Rapsodo MLM2PRO', value: 1300, show: 'About $1,300', note: 'With the premium membership each year' }]} /><p>The gap grows with time. If you pay for the premium membership each year, the MLM2PRO comes to about $1,300 over three years. The R10 stays at $599.99, or about $900 with three years of Garmin’s $99.99 membership.</p>
+<h2>Data</h2><p>The R10 uses radar alone. The MLM2PRO adds cameras, which also record your swing. For indoor spin, Rapsodo relies on specially marked balls, and spin data needs a membership. Published specs do not settle which one is more accurate.</p>
+<h2>Our recommendation</h2>
+<p>For range sessions and casual practice, the R10 is the simpler purchase.</p><p><Buy id="r10" /></p>
+<p>For simulator golf on a PC, the MLM2PRO has the clearer path.</p><p><Buy id="mlm2pro" /></p>
+<p>For an indoor room that is short on depth, read <a href="/guides/square-golf-vs-garmin-r10/">Square Golf vs Garmin R10</a>. The Square costs about the same.</p>
+</Guide>

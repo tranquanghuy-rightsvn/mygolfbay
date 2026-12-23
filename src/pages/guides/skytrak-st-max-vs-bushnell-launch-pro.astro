@@ -1,0 +1,30 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import ProductPhoto from '../../components/ProductPhoto.astro';
+import Video from '../../components/Video.astro';
+import Bars from '../../components/Bars.astro';
+import Scene from '../../components/Scene.astro';
+import Buy from '../../components/Buy.astro';
+---
+<Guide title="SkyTrak ST MAX vs Bushnell Launch Pro: real cost compared" description="SkyTrak ST MAX or Bushnell Launch Pro? Compare sale prices, yearly plans, club data, GSPro support and three-year cost.">
+<section class="short"><h2>Short answer</h2><p>Buy the <strong>SkyTrak ST MAX</strong> if you want courses at home for the lower total cost. Buy the <strong>Bushnell Launch Pro</strong> if you want a three-camera unit or official GSPro support, and accept higher yearly fees. Their regular prices match, but the plans do not.</p></section>
+<h2>Side by side</h2>
+<div class="duo"><ProductPhoto id="stmax" /><ProductPhoto id="launchpro" /></div>
+<div class="scroll"><table><thead><tr><th></th><th>SkyTrak ST MAX</th><th>Bushnell Launch Pro</th></tr></thead><tbody><tr><td>Regular price</td><td>$2,995</td><td>$2,999.99</td></tr><tr><td>Sale price seen</td><td>$1,695</td><td>$2,495</td></tr><tr><td>Technology</td><td>Radar and camera</td><td>Three cameras</td></tr><tr><td>Where it sits</td><td>About 12 in to the side</td><td>About 2 ft to the side</td></tr><tr><td>Use</td><td>Indoor and outdoor</td><td>Indoor and outdoor</td></tr><tr><td>Marked balls</td><td>Not needed</td><td>Not needed</td></tr><tr><td>Club data</td><td>No club stickers needed</td><td>Needs club markers and a paid plan</td></tr><tr><td>Lowest plan with courses</td><td>$299.99 a year</td><td>$494 a year</td></tr><tr><td>GSPro</td><td>No official support</td><td>With the $599 a year Gold plan</td></tr><tr><td>Battery</td><td>About 4 hours</td><td>5 to 7 hours</td></tr></tbody></table></div>
+<h2>What each plan unlocks</h2>
+<div class="scroll"><table><thead><tr><th></th><th>SkyTrak ST MAX</th><th>Bushnell Launch Pro</th></tr></thead><tbody><tr><td>Free</td><td>Driving range</td><td>Ball data, last 10 sessions</td></tr><tr><td>Practice tools</td><td>Essential, $129.99 a year</td><td>Silver, $199 a year. Adds club data</td></tr><tr><td>Courses</td><td>Core Foresight, $299.99 a year</td><td>Silver plus Course Pass, $494 a year for 35 courses</td></tr><tr><td>More courses</td><td>Elite, $599.99 a year</td><td>Silver plus Course Pass Pro, $794 a year for more than 100</td></tr><tr><td>GSPro</td><td>Unofficial connectors only</td><td>Gold, $599 a year, plus $250 a year for GSPro</td></tr></tbody></table></div>
+<p>Foresight, which makes the Launch Pro’s software, changed its plans in September 2026. Older reviews may still show a $499 Gold plan.</p>
+<h2>Cost over three years</h2>
+<Bars items={[{ name: 'ST MAX with courses', value: 2595, show: 'About $2,595', note: '$1,695 on sale, plus three years of Core Foresight' }, { name: 'Launch Pro with courses', value: 3977, show: 'About $3,977', note: '$2,495 on sale, plus three years of Silver and Course Pass' }, { name: 'Launch Pro with GSPro', value: 5042, show: 'About $5,042', note: '$2,495 on sale, plus three years of Gold and GSPro. The PC is extra' }]} />
+<p>At the sale prices we saw, the ST MAX costs about $1,400 less over three years of course play. SkyTrak was also offering one free year of membership with the ST MAX, which would widen the gap. Check that the offer is still running.</p>
+<h2>Room and placement</h2>
+<Scene spec={{ depth: 17, flight: 10, monitor: { place: 'beside', ft: 0 } }} alt="Launch monitor beside the ball, 10 ft from a screen" caption="Both units sit beside the ball, so neither adds depth behind you." />
+<p>Shop Indoor Golf suggests a room 9 to 10 ft high, 12 ft wide and 17 ft deep for the ST MAX. For the indoor Launch Pro i, it lists 7 ft high, 6 ft wide and 14 ft deep. Treat that as room for the unit, not for your swing. Most golfers need about 9 ft of height for a driver.</p>
+<h2>Who should pick which</h2>
+<ul class="tiles"><li><strong>You want courses on a Mac or tablet</strong> The ST MAX supports Mac, iOS, Android and Windows.</li><li><strong>You want GSPro</strong> Choose the Launch Pro, and budget $849 a year. The ST MAX has no official support.</li><li><strong>You only want ball data</strong> The Launch Pro shows it without a plan.</li><li><strong>You dislike stickers</strong> The ST MAX reads the club without them.</li></ul>
+<h2>Our recommendation</h2>
+<p>For most home players who want courses, the ST MAX is the better value, as long as you buy it on sale.</p><p><Buy id="stmax" /></p>
+<p>For GSPro players who want an all-camera unit, choose the Launch Pro.</p><p><Buy id="launchpro" /></p>
+<div class="duo"><Video id="stmax" /><Video id="launchpro" /></div>
+<p>If both cost too much, compare the <a href="/guides/square-golf-vs-garmin-r10/">Square Golf and Garmin R10</a> at about $600 to $700. You can also read our <a href="/guides/skytrak-golf-simulator/">SkyTrak guide</a> and <a href="/guides/bushnell-launch-pro/">Launch Pro guide</a>.</p>
+</Guide>

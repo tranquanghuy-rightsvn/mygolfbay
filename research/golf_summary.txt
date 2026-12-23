@@ -1,0 +1,113 @@
+
+## launch monitor: 383 cum tu dai, 151760/thang; tu lon: golf launch monitor 27100, indoor golf trackman 18100, trackman golf simulator 18100
+  4400 $5.32    21% uneekor golf simulator
+  4400 $4.65   -33% skytrakgolf
+  4400 $0.98    23% rapsodo launch monitor
+  3600 $1.67     0% garmin launch monitor
+  3600 $7.51    50% foresight launch monitor
+  3600 $1.79   -76% garmin approach r10 golf launch monitor
+  2900 $6.94   125% uneekor eye mini
+  2900 $11.46     0% foresightgolf
+  2900 $10.46    50% foresight gc3
+  2900 $1.35    86% garmin r 10 launch monitor
+  2900 $0.00   -50% skytrak sig8 golf simulator
+  2400 $3.72    24% best golf launch monitor
+  2400 $3.53   -33% golf simulator launch monitor
+  2400 $2.35   -19% flightscope mevo
+  2400 $4.33    50% full swing launch monitor
+  2400 $15.97    50% bushnell launch monitor
+  2400 $3.46     0% trackman launch monitor
+  2400 $1.66   -75% garmin approach r10 launch monitor
+  1900 $6.32    90% full swing kit
+  1900 $0.75     0% rapsodo mlm
+  1600 $5.78     0% trackman 4
+  1600 $1.55   -34% rapsodo golf simulator
+
+## simulator: 338 cum tu dai, 129560/thang; tu lon: golf simulator 165000, indoor golf simulator 27100, golf simulator for home 22200
+  4400 $6.09   -55% golf simulator for sale
+  4400 $2.50     0% garmin golf simulator
+  3600 $5.49     0% best golf simulator
+  3600 $2.98     0% golf simulator cost
+  3600 $5.38     0% garage golf simulator
+  3600 $5.40   -33% golf simulator enclosures
+  2900 $4.16    24% outdoor golf simulator
+  2400 $1.50   -19% cheap golf simulator
+  2400 $5.06   -19% golf simulator screens
+  2400 $5.06   -19% golf simulator with screen
+  1900 $2.07   -18% budget golf simulator
+  1900 $4.80   -33% golf simulator impact screens
+  1900 $0.00    26% country simulator
+  1900 $4.80   -33% golf simulator impact screen
+  1900 $3.16     0% golf simulator projector
+  1600 $1.74   -33% optishot 2 golf simulator
+  1600 $3.26   -58% virtual golf simulator
+  1600 $10.74     0% golf simulator packages
+  1600 $2.98    21% golf simulator mat
+  1600 $4.07     0% gs pro golf simulator
+  1600 $24.59     0% simulator golf tour
+  1600 $1.81   -55% budget home golf simulator
+
+## mat: 111 cum tu dai, 29420/thang; tu lon: golf hitting mat 6600, golf mat 6600, fiberbuilt golf mat 2900
+  2900 $2.83   -47% fiberbuilt golf mat
+  2400 $1.69     0% golf practice mat
+  2400 $2.12   -17% golf net with mat
+  1600 $159.52   -19% sigpro softy golf mat
+  1300 $2.15   140% home golf mat
+  1000 $2.21   -23% golf turf mat
+   880 $3.35   -23% best golf hitting mats
+   720 $1.89    22% golf practice net with mat
+   720 $1.34    22% golf tee for mats
+   720 $1.63     0% golf mat chipping
+   590 $3.36   -28% best golf mat
+   590 $3.20    22% hitting mat
+   590 $4.68   -69% true strike golf mats
+   480 $2.12   -81% motivo golf mats
+   480 $2.19     0% golf outdoor mat
+   480 $3.33    14% golf mat for indoors
+   390 $110.89   -64% sigpro golf mat
+   390 $1.88     0% golf swing mat
+   390 $2.35    23% golf hitting matt
+   390 $0.93     0% golf mat with rubber tee
+   390 $4.48   179% carl's place golf mat
+   320 $2.67    85% best golf mats for home
+
+## net: 8 cum tu dai, 970/thang; tu lon: golf net for practice 390, indoor golf practice net 140, golf net with impact screen 110
+   390 $1.51     0% golf net for practice
+   140 $3.01   -34% indoor golf practice net
+   110 $2.19   -47% golf net with impact screen
+    90 $5.02   -33% sigpro golf net
+    70 $2.43   180% indoor golf net for home
+    70 $0.00   -86% bltend golf net
+    50 $1.55    40% steadydoggie golf net
+    50 $0.61   -25% saplize golf net
+
+## screen/enclosure: 20 cum tu dai, 11130/thang; tu lon: golf impact screens 2400, impact screen for golf 2400, golf screens 1900
+  2400 $4.13   -34% golf impact screens
+  2400 $4.13   -34% impact screen for golf
+  1900 $3.88   -33% golf screens
+   880 $3.51     0% retractable golf impact screen
+   720 $4.64     0% golf enclosures
+   720 $2.76   -12% impact screens
+   480 $4.40   175% carl's place impact screen
+   320 $3.37   -75% carl's place golf impact screen
+   170 $4.30   -34% best golf impact screens
+   170 $4.30   -34% best golf impact screen
+   140 $5.27   -35% carls impact screens
+   140 $2.20     0% golf screens for home
+   140 $3.64   -19% indoor golf screens
+   110 $5.60   -35% carl's golf screens
+   110 $3.21   -57% retractable impact screen golf
+    70 $8.93    27% indoor golf enclosures
+    70 $4.93     0% premium golf impact screen
+    70 $5.31   -29% carl's place premium impact screen
+    70 $3.53   -18% spectrum golf impact screen
+    50 $4.52   -64% golf impact screen retractable
+
+## projector: 5 cum tu dai, 1370/thang; tu lon: golf projector 720, benq golf projector 320, golf projector screen 170
+   720 $2.73   116% golf projector
+   320 $4.00   -46% benq golf projector
+   170 $2.18   -19% golf projector screen
+   110 $3.91    21% best golf projectors
+    50 $1.82   -56% impact projector screen
+
+TONG tu khoa dai: 324210.0

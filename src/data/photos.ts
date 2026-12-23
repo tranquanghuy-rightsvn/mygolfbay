@@ -1,0 +1,40 @@
+import simRoom from '../assets/sim-room.jpg'; import charlotte from '../assets/swing-charlotte.jpg'; import charleston from '../assets/swing-charleston.jpg';
+import roomUneekor from '../assets/products/room-uneekor.webp'; import roomMevo from '../assets/products/room-mevo.webp'; import roomSquare from '../assets/products/room-square.webp'; import roomR50 from '../assets/products/room-r50.webp';
+import roomGarage from '../assets/products/room-garage.webp'; import roomEnc10 from '../assets/products/room-enc10.webp'; import roomEnc8 from '../assets/products/room-enc8.webp'; import roomProjector from '../assets/products/room-projector.webp'; import roomMat from '../assets/products/mat.webp';
+import roomR10 from '../assets/products/room-r10.webp'; import roomStmax from '../assets/products/room-stmax.webp';
+import outMevo from '../assets/products/out-mevo.webp'; import roomEnc8b from '../assets/products/room-enc8b.webp'; import roomGarageB from '../assets/products/room-garage-b.webp'; import heroR10 from '../assets/products/hero-r10.webp'; import heroMlm2pro from '../assets/products/hero-mlm2pro.webp'; import heroLaunchpro from '../assets/products/hero-launchpro.webp';
+import range from '../assets/swing-range.jpg'; import monitor from '../assets/monitor.jpg'; import mat from '../assets/mat.jpg';
+const p = (id: number) => `https://www.pexels.com/photo/${id}/`;
+// Pexels license: free for commercial use. Maker photos: see product-photos.ts. Captions say what the photo shows; never imply these are our customers or installs.
+export const photos = {
+  outMevo: { src: outMevo, alt: 'Golfer finishing a swing on grass with a launch monitor behind him', caption: 'A FlightScope Mevo Gen2 used outdoors.', by: 'FlightScope', url: 'https://flightscope.com/products/mevo-gen2', pos: '50% 45%' },
+  roomEnc8b: { src: roomEnc8b, alt: 'Golf simulator enclosure with turf in a dark room', caption: 'A SIG8 enclosure in a dark room.', by: 'Shop Indoor Golf', url: 'https://shopindoorgolf.com/products/sig8-golf-simulator-enclosure', pos: '50% 50%' },
+  roomGarageB: { src: roomGarageB, alt: 'Golf simulator enclosure between two garage doors with a ceiling projector', caption: 'A garage simulator package with a SkyTrak ST MAX.', by: 'Shop Indoor Golf', url: 'https://shopindoorgolf.com/products/skytrak-max-garage-golf-simulator-package', pos: '50% 60%' },
+  heroR10: { src: heroR10, alt: 'Garmin Approach R10 radar launch monitor on its tripod', caption: 'The Garmin Approach R10 on its tripod.', by: 'Garmin', url: 'https://www.garmin.com/en-US/p/695391', pos: '50% 50%' },
+  heroMlm2pro: { src: heroMlm2pro, alt: 'Rapsodo MLM2PRO on a tripod beside a tablet and phone showing its app', caption: 'The Rapsodo MLM2PRO and its app.', by: 'Rapsodo', url: 'https://rapsodo.com/products/mlm2pro-golf-simulator', pos: '50% 50%' },
+  heroLaunchpro: { src: heroLaunchpro, alt: 'Front and back of the Bushnell Launch Pro', caption: 'The Bushnell Launch Pro, front and back.', by: 'Bushnell Golf', url: 'https://www.bushnellgolf.com/products/launch-monitors/launch-pro/', pos: '50% 50%' },
+  roomR10: { src: roomR10, alt: 'Garmin Approach R10 on its tripod facing a simulator screen', caption: 'A Garmin Approach R10 on its tripod.', by: 'Shop Indoor Golf', url: 'https://shopindoorgolf.com/products/garmin-approach-r10-garage-golf-simulator-package', pos: '50% 45%' },
+  roomStmax: { src: roomStmax, alt: 'SkyTrak ST MAX launch monitor on turf', caption: 'The SkyTrak ST MAX.', by: 'SkyTrak', url: 'https://www.skytrakgolf.com/', pos: '50% 50%' },
+  roomGarage: { src: roomGarage, alt: 'Garage golf simulator with a screen enclosure, turf mat and ceiling projector', caption: 'A garage simulator package with a SkyTrak ST MAX.', by: 'Shop Indoor Golf', url: 'https://shopindoorgolf.com/products/skytrak-max-garage-golf-simulator-package', pos: '50% 55%' },
+  roomEnc10: { src: roomEnc10, alt: 'Golf simulator enclosure and turf mat in a bright living room', caption: 'A SIG10 enclosure with its screen.', by: 'Shop Indoor Golf', url: 'https://shopindoorgolf.com/products/sig10-golf-simulator-enclosure', pos: '50% 45%' },
+  roomEnc8: { src: roomEnc8, alt: 'Golf simulator screen in a narrow room with a projector at the ceiling', caption: 'A SIG8 enclosure in a narrow room.', by: 'Shop Indoor Golf', url: 'https://shopindoorgolf.com/products/sig8-golf-simulator-enclosure', pos: '50% 30%' },
+  roomProjector: { src: roomProjector, alt: 'Black BenQ projector mounted under a wooden beam', caption: 'A ceiling-mounted BenQ AK700ST.', by: 'BenQ', url: 'https://www.benq.com/en-us/projector/golf/ak700st.html', pos: '50% 55%' },
+  roomMat: { src: roomMat, alt: 'Golfer swinging on a turf hitting mat in front of a simulator screen', caption: 'A GoSports PRO 5 x 4 ft mat in use.', by: 'GoSports', url: 'https://www.playgosports.com/products/gosports-golf-hitting-mat-pro-5-x-4-ft-5-mm-02', pos: '50% 35%' },
+  roomUneekor: { src: roomUneekor, alt: 'Golfer swinging in a simulator room in front of a projected course', caption: 'A simulator room with a Uneekor EYE MINI LITE.', by: 'Uneekor', url: 'https://uneekor.com/en-us/products/eye-mini-lite-standalone', pos: '50% 60%' },
+  roomMevo: { src: roomMevo, alt: 'Golfer hitting toward a simulator screen with a launch monitor behind him', caption: 'A FlightScope Mevo Gen2 sits behind the golfer.', by: 'FlightScope', url: 'https://flightscope.com/products/mevo-gen2', pos: '50% 22%' },
+  roomSquare: { src: roomSquare, alt: 'Golfer swinging in front of a simulator screen at home', caption: 'An indoor setup with a Square Golf launch monitor.', by: 'Square Golf', url: 'https://squaregolf.com/pages/launch-monitors-he', pos: '62% 50%' },
+  roomR50: { src: roomR50, alt: 'Garmin Approach R50 in front of a house with a golf simulator inside', caption: 'The Garmin Approach R50.', by: 'Garmin', url: 'https://www.garmin.com/en-US/newsroom/?p=5329', pos: '50% 60%' },
+  simRoom: { src: simRoom, alt: 'Golf simulator room with a course on the screen and a golf bag beside the mat', caption: 'A commercial simulator bay in Mississauga, Canada.', by: 'swingzone', url: p(31212256), pos: '50% 60%' },
+  charlotte: { src: charlotte, alt: 'Golfer finishing a swing in a covered driving range bay', caption: 'A golfer in a covered range bay.', by: 'Echo Hazes', url: p(13710428), pos: '60% 40%' },
+  charleston: { src: charleston, alt: 'Golfer swinging at a driving range with targets on the grass', caption: 'A golfer at a driving range in North Charleston, South Carolina.', by: 'Alexander Korte', url: p(36937400), pos: '30% 30%' },
+  range: { src: range, alt: 'Silver-haired golfer swinging from a mat at a driving range', caption: 'A golfer hitting from a mat at a driving range.', by: 'Raphael Loquellano', url: p(8878024), pos: '50% 50%' },
+  monitor: { src: monitor, alt: 'Camera launch monitor standing beside a golf ball and putter on a turf mat', caption: 'A camera launch monitor sits beside the ball.', by: 'Chiputt Golf', url: p(34710286), pos: '50% 54%' },
+  mat: { src: mat, alt: 'Close-up of a wedge behind a golf ball on artificial turf', caption: 'A wedge and ball on artificial turf.', by: 'Chiputt Golf', url: p(34710413), pos: '50% 62%' },
+};
+export type PhotoId = keyof typeof photos;
+export const guidePhoto: Record<string, PhotoId> = {
+  'best-golf-simulator-for-home': 'roomUneekor', 'golf-simulator-cost': 'roomR50', 'garage-golf-simulator': 'roomGarage', 'best-budget-golf-simulator': 'roomSquare',
+  'best-golf-launch-monitor': 'roomMevo', 'best-projector-for-golf-simulator': 'roomProjector', 'best-golf-hitting-mats': 'roomMat', 'golf-impact-screen': 'roomEnc10',
+  'garmin-r10-vs-rapsodo-mlm2pro': 'charleston', 'best-portable-golf-launch-monitor': 'outMevo', 'garmin-r10-golf-simulator': 'heroR10', 'rapsodo-mlm2pro': 'heroMlm2pro', 'bushnell-launch-pro': 'heroLaunchpro', 'skytrak-golf-simulator': 'roomGarageB', 'golf-simulator-enclosure': 'roomEnc8b',
+  'golf-simulator-low-ceiling': 'roomEnc8', 'square-golf-vs-garmin-r10': 'roomR10', 'skytrak-st-max-vs-bushnell-launch-pro': 'roomStmax',
+};

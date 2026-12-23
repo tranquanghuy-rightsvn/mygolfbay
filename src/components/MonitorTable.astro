@@ -1,0 +1,10 @@
+---
+import { monitors } from '../data/products'; import ProductPhoto from './ProductPhoto.astro';
+const { ids, full = false } = Astro.props as { ids?: string[]; full?: boolean };
+const rows = ids ? ids.map((i) => monitors.find((m) => m.id === i)!) : monitors;
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+---
+<div class="scroll" tabindex="0" role="region" aria-label="Launch monitor comparison"><table>
+<thead><tr><th>Launch monitor</th><th>Price</th><th>Type</th><th>Position</th><th>Suggested room</th>{full && <><th>Use</th><th>Balls</th><th>GSPro</th><th>Battery</th></>}</tr></thead>
+<tbody>{rows.map((m) => <tr><td class="who"><div><ProductPhoto id={m.id} small /><a href={`/launch-monitors/#${m.id}`}>{m.name}</a></div></td><td class="n">{usd(m.price)}</td><td>{m.tech}</td><td>{m.unitFt}</td><td>{m.room}</td>{full && <><td>{m.use}</td><td>{m.balls}</td><td>{m.gspro}</td><td>{m.power}</td></>}</tr>)}</tbody>
+</table></div>

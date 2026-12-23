@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import { crumbs } from '../lib/schema';
+import { AMAZON_TAG } from '../data/config';
+---
+<Base title="Affiliate disclosure" description="How My Golf Bay earns money from affiliate links, what that costs you, and how it affects the golf simulator gear we recommend." schema={[crumbs(['Affiliate disclosure', '/affiliate-disclosure/'])]}><div class="wrap" style="padding-top:28px"><article class="guide"><h1>Affiliate disclosure</h1>
+<p class="lede">Some links on this site may be affiliate links. If you buy after you click one, we may earn a commission. You pay the same price.</p>
+<h2>Which links</h2><p>Links to Amazon and to golf stores may be affiliate links. </p>
+<h2>What it does not buy</h2><p>No company pays us for a place in a guide or in the planner. If that ever changes, we will label it clearly.</p>
+{AMAZON_TAG && <p>As an Amazon Associate I earn from qualifying purchases.</p>}
+</article></div></Base>

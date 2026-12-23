@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro'; import { crumbs, list } from '../../lib/schema'; import { guides } from '../../data/guides'; import GuideList from '../../components/GuideList.astro';
+---
+<Base schema={[list('Home golf simulator guides', '/guides/', guides.map((g) => [g.title, `/guides/${g.slug}/`])), crumbs(['Guides', '/guides/'])]} title="Home golf simulator guides" description="Guides to building a home golf simulator: cost, room size, launch monitors, projectors, mats and impact screens.">
+<div class="wrap" style="padding-top:28px"><h1>Home golf simulator guides</h1><GuideList /></div></Base>
+

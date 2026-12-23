@@ -1,0 +1,17 @@
+---
+// Shows the cover only; the YouTube player loads after a click. Without JavaScript it is a plain link.
+import { videos } from '../data/videos';
+const { id } = Astro.props as { id: string };
+const v = videos[id];
+---
+{v && <figure class="video"><a href={`https://www.youtube.com/watch?v=${v.id}`} data-yt={v.id} data-title={v.title} rel="nofollow noopener" target="_blank" aria-label={`Play video: ${v.title}, by ${v.by}`}><img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} width="480" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" /><span aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a><figcaption>Video: {v.by}, on YouTube</figcaption></figure>}
+<script>
+document.querySelectorAll<HTMLAnchorElement>('a[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`; f.title = a.dataset.title ?? 'Video';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  a.replaceWith(f); f.focus();
+}));
+</script>

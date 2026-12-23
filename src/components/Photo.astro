@@ -1,0 +1,7 @@
+---
+import { Image } from 'astro:assets'; import { photos, type PhotoId } from '../data/photos';
+const { id, ratio = '16 / 9', sizes = '(max-width: 800px) 100vw, 760px', eager = false } = Astro.props as { id: PhotoId; ratio?: string; sizes?: string; eager?: boolean };
+const p = photos[id];
+---
+<figure class="photo"><Image src={p.src} alt={p.alt} widths={[480, 800, 1200, 1600]} {sizes} quality={68} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} style={`aspect-ratio:${ratio};object-position:${p.pos}`} />
+<figcaption>{p.caption} Photo: <a href={p.url} rel="nofollow noopener" target="_blank">{p.by}{p.url.includes('pexels') && ' / Pexels'}</a></figcaption></figure>

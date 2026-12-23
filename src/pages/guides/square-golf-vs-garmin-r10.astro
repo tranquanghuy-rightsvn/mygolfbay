@@ -1,0 +1,30 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import ProductPhoto from '../../components/ProductPhoto.astro';
+import Video from '../../components/Video.astro';
+import Bars from '../../components/Bars.astro';
+import Scene from '../../components/Scene.astro';
+import Buy from '../../components/Buy.astro';
+---
+<Guide title="Square Golf vs Garmin R10: which fits your room?" description="Square Golf Home Edition or Garmin Approach R10? Compare room depth, balls, outdoor use, software and three-year cost.">
+<section class="short"><h2>Short answer</h2><p>Buy the <strong>Square Golf Home Edition</strong> for a dedicated indoor bay, above all if the room is under 15 ft deep. Buy the <strong>Garmin R10</strong> if you also want to use it at the range, or want to hit any ball you like. They cost about the same, so your room should decide.</p></section>
+<h2>Side by side</h2>
+<div class="duo"><ProductPhoto id="square" /><ProductPhoto id="r10" /></div>
+<div class="scroll"><table><thead><tr><th></th><th>Square Golf Home Edition</th><th>Garmin Approach R10</th></tr></thead><tbody><tr><td>Price seen</td><td>$699</td><td>$599.99</td></tr><tr><td>Technology</td><td>High-speed camera</td><td>Radar</td></tr><tr><td>Where it sits</td><td>About 16 in to the side of the ball</td><td>6 to 8 ft behind the ball</td></tr><tr><td>Depth with a net</td><td>12 ft</td><td>15 ft</td></tr><tr><td>Depth with a screen</td><td>13 ft</td><td>17 ft</td></tr><tr><td>Use</td><td>Indoor only</td><td>Indoor and outdoor</td></tr><tr><td>Balls</td><td>Marked balls required</td><td>Any</td></tr><tr><td>Battery</td><td>8 hours</td><td>Up to 10 hours</td></tr><tr><td>Yearly fee</td><td>None. Course play uses credits</td><td>Optional, $99.99 for virtual courses</td></tr><tr><td>GSPro</td><td>Listed as compatible</td><td>Confirm before you buy</td></tr></tbody></table></div>
+<p class="small">Depth is our planner’s minimum. It includes ball flight and a 1 ft gap behind the net or screen.</p>
+<h2>Room depth is the real difference</h2>
+<div class="duo"><Scene spec={{ depth: 18, setup: 'net', flight: 8, font: 34, monitor: { place: 'beside', ft: 0 } }} alt="Square Golf unit beside the ball, 8 ft from a net" caption="Square: beside the ball, about 12 ft of depth." /><Scene spec={{ depth: 18, setup: 'net', flight: 8, font: 34, monitor: { place: 'behind', ft: 6 }, total: '15 ft in all' }} alt="Garmin R10 6 ft behind the ball, 15 ft in all" caption="Garmin R10: behind the ball, 15 ft of depth." /></div>
+<p>The R10 watches the ball from behind, so it needs space on both sides of you. The Square looks at the ball from the side. In a 13 ft room, the Square fits with a net or a screen and the R10 fits with neither.</p>
+<p>The side position has one cost. If right- and left-handed players share the bay, you must move the unit when you swap.</p>
+<h2>Balls and club data</h2>
+<ul class="tiles"><li><strong>Square: marked balls</strong> It reads spin from the marks. Three balls come in the box, and you will want spares.</li><li><strong>Square: club marker</strong> With a marker on the club, it reports swing path, face angle, dynamic loft and angle of attack.</li><li><strong>R10: any ball</strong> You can use the balls you already own, indoors or at the range.</li><li><strong>Square: swing stick</strong> The included stick lets you play its games without hitting a ball.</li></ul>
+<h2>Software and yearly cost</h2>
+<Bars items={[{ name: 'Garmin R10, no membership', value: 600, note: 'Shot data without virtual courses' }, { name: 'Square Golf Home Edition', value: 699, note: '1,000 course credits included. Extra credits cost more' }, { name: 'Garmin R10 with membership', value: 900, show: 'About $900', note: 'Three years at $99.99 for virtual courses' }]} />
+<p>The bars show three years of ownership. Garmin’s membership opens Home Tee Hero, with more than 43,000 virtual courses. It costs $9.99 a month if you only play in winter.</p>
+<p>Planning to use GSPro? The Square lists support. Garmin’s app notes also mention GSPro, but they do not say which units work, so ask Garmin about the R10 first. GSPro itself costs $250 a year and needs a Windows gaming PC.</p>
+<h2>Our recommendation</h2>
+<p>For a garage, basement or spare room you will only use indoors, choose the Square.</p><p><Buy id="square" /></p>
+<p>For range sessions as well as a long room at home, choose the R10.</p><p><Buy id="r10" /></p>
+<div class="duo"><Video id="square" /><Video id="r10" /></div>
+<p>Still deciding? See <a href="/guides/garmin-r10-vs-rapsodo-mlm2pro/">Garmin R10 vs Rapsodo MLM2PRO</a>, or read about <a href="/guides/garage-golf-simulator/">fitting a simulator in a garage</a>.</p>
+</Guide>

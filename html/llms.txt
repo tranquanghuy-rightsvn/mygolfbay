@@ -1,0 +1,37 @@
+# My Golf Bay
+
+> A free planner and buying guides for home golf simulators in the United States. Enter a ceiling height, room size and budget, and the planner draws the bay to scale and lists the equipment that fits.
+
+Recommendations are based on published specifications and prices, not hands-on testing. Prices and specs were checked December 23, 2026. Some store links may earn a commission.
+
+## Tools
+
+- [Bay planner](https://mygolfbay.com/): room fit, parts list and total cost
+- [Launch monitor comparison](https://mygolfbay.com/launch-monitors/): Garmin Approach R10, Square Golf Home Edition, Rapsodo MLM2PRO, FlightScope Mevo Gen2, Uneekor EYE MINI LITE, SkyTrak ST MAX, Bushnell Launch Pro, Garmin Approach R50, Foresight GC3
+
+## Guides
+
+- [Best golf simulator for home](https://mygolfbay.com/guides/best-golf-simulator-for-home/): Nine launch monitors sorted by the room you have.
+- [How much does a home golf simulator cost?](https://mygolfbay.com/guides/golf-simulator-cost/): Three complete builds, priced part by part.
+- [Garage golf simulator](https://mygolfbay.com/guides/garage-golf-simulator/): Depth, door tracks, and which units fit one or two bays.
+- [Best budget golf simulator](https://mygolfbay.com/guides/best-budget-golf-simulator/): What you can build for under $1,500 and under $4,000.
+- [Best golf launch monitor](https://mygolfbay.com/guides/best-golf-launch-monitor/): Radar or camera, and what each one really needs.
+- [Best projector for a golf simulator](https://mygolfbay.com/guides/best-projector-for-golf-simulator/): Throw ratio worked out for a real screen.
+- [Best golf hitting mats](https://mygolfbay.com/guides/best-golf-hitting-mats/): From basic turf to real-tee strips.
+- [Golf impact screen guide](https://mygolfbay.com/guides/golf-impact-screen/): Materials, bounce-back and the gap behind it.
+- [Best portable golf launch monitor](https://mygolfbay.com/guides/best-portable-golf-launch-monitor/): Weight, battery and yearly cost for range and home.
+- [Garmin R10 golf simulator](https://mygolfbay.com/guides/garmin-r10-golf-simulator/): Space, setup steps and what a full build costs.
+- [Rapsodo MLM2PRO](https://mygolfbay.com/guides/rapsodo-mlm2pro/): What works without a membership, and what does not.
+- [SkyTrak golf simulator](https://mygolfbay.com/guides/skytrak-golf-simulator/): ST MAX or ST PRO, membership and packages.
+- [Bushnell Launch Pro](https://mygolfbay.com/guides/bushnell-launch-pro/): Which plan you need, and the three-year cost.
+- [Golf simulator enclosures](https://mygolfbay.com/guides/golf-simulator-enclosure/): Sizes, kits and the room each one needs.
+- [Garmin R10 vs Rapsodo MLM2PRO](https://mygolfbay.com/guides/garmin-r10-vs-rapsodo-mlm2pro/): Two units at similar prices, compared on room and yearly cost.
+- [Square Golf vs Garmin R10](https://mygolfbay.com/guides/square-golf-vs-garmin-r10/): Beside the ball or behind it: which suits your room.
+- [SkyTrak ST MAX vs Bushnell Launch Pro](https://mygolfbay.com/guides/skytrak-st-max-vs-bushnell-launch-pro/): Sale prices, yearly plans and what each one unlocks.
+- [Golf simulator with a low ceiling](https://mygolfbay.com/guides/golf-simulator-low-ceiling/): What changes in a basement under 9 ft.
+
+## About
+
+- [About and method](https://mygolfbay.com/about/)
+- [Affiliate disclosure](https://mygolfbay.com/affiliate-disclosure/)
+- [Privacy](https://mygolfbay.com/privacy/)

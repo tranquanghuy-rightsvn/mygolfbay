@@ -1,0 +1,23 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Scene from '../../components/Scene.astro';
+import ProductPhoto from '../../components/ProductPhoto.astro';
+import Buy from '../../components/Buy.astro';
+---
+<Guide title="Best projector for a golf simulator: throw ratio explained" description="How to choose a golf simulator projector: work out throw distance for your screen, then compare BenQ and Optoma short-throw models.">
+<section class="short"><h2>Short answer</h2><p>Choose a short-throw projector, so you do not stand in its light. For a budget build, the <strong>Optoma GT2000HDR</strong> needs only about 5 ft for a 10 ft wide picture. For a sharper picture, the <strong>BenQ AK700ST</strong> is a 4K laser model made for simulators.</p></section>
+<h2>Throw ratio decides whether it fits</h2>
+<p>Throw ratio tells you how far back the projector goes. Multiply it by the width of the picture:</p>
+<aside class="callout"><h3>Distance from screen = throw ratio × picture width</h3></aside>
+<div class="duo"><Scene spec={{ depth: 16, font: 34, flight: 10, projector: { from: 5, label: '5 ft' } }} alt="Optoma GT2000HDR about 5 ft from the screen" caption="Optoma GT2000HDR, 10 ft wide picture." /><Scene spec={{ depth: 16, font: 34, flight: 10, projector: { from: 6.9, to: 8.3, label: '6.9 to 8.3 ft' } }} alt="BenQ models 6.9 to 8.3 ft from the screen" caption="BenQ AK700ST or TH671ST, 10 ft wide picture." /></div>
+<div class="scroll"><table><thead><tr><th>Projector</th><th>Throw ratio</th><th>8 ft wide picture</th><th>10 ft wide picture</th></tr></thead><tbody><tr><td>Optoma GT2000HDR</td><td class="n">0.496</td><td>4.0 ft</td><td>5.0 ft</td></tr><tr><td>BenQ AK700ST</td><td class="n">0.69 to 0.83</td><td>5.5 to 6.6 ft</td><td>6.9 to 8.3 ft</td></tr><tr><td>BenQ TH671ST</td><td class="n">0.69 to 0.83</td><td>5.5 to 6.6 ft</td><td>6.9 to 8.3 ft</td></tr></tbody></table></div>
+<p>The ball sits 10 to 12 ft from the screen. A projector at 5 to 8 ft is therefore in front of you, near the ceiling, and your shadow stays off the picture. Make sure it is clear of your swing and of high shots.</p>
+<h2>Projectors compared</h2>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Picture</th><th>Brightness</th><th>Light</th><th>Price seen</th></tr></thead><tbody><tr><td class="who"><div><ProductPhoto id="projector" small />Optoma GT2000HDR</div></td><td>1080p</td><td>3,500 lumens</td><td>Laser, 30,000 hours</td><td class="n">$1,199</td></tr><tr><td class="who"><div><ProductPhoto id="th671st" small />BenQ TH671ST</div></td><td>1080p</td><td>3,000 lumens</td><td>Lamp</td><td class="n">About $1,050</td></tr><tr><td class="who"><div><ProductPhoto id="zh450st" small />Optoma ZH450ST</div></td><td>1080p</td><td>4,200 lumens</td><td>Laser, 30,000 hours</td><td class="n">$1,849</td></tr><tr><td class="who"><div><ProductPhoto id="ak700st" small />BenQ AK700ST</div></td><td>4K (pixel-shifted)</td><td>4,000 lumens</td><td>Laser, 20,000 hours</td><td class="n">$2,999</td></tr></tbody></table></div>
+<h2>Which one to choose</h2>
+<div class="pair"><ProductPhoto id="projector" /><div><h3>Budget: Optoma GT2000HDR</h3><p>The shortest throw here and a laser light source, so there is no lamp to replace. The fixed throw means you must mount it at the right distance the first time.</p><p><Buy id="projector" /></p></div></div>
+<div class="pair"><ProductPhoto id="zh450st" /><div><h3>Bright rooms: Optoma ZH450ST</h3><p>The brightest model in this table. Consider it for a garage with windows. Check its throw distance for your screen before you order.</p></div></div>
+<div class="pair"><ProductPhoto id="ak700st" /><div><h3>Best picture: BenQ AK700ST</h3><p>BenQ sells it as a golf simulator projector. The zoom range gives you some choice of mounting position.</p></div></div>
+<h2>Three mistakes to avoid</h2>
+<ul class="tiles"><li><strong>Buying before you choose the screen</strong> You need the picture width first.</li><li><strong>Leaving the projector exposed</strong> A shank can reach it. Use a cage or mount it clear of the ball’s path.</li><li><strong>Paying for 4K with a PC that cannot run it</strong> GSPro’s listed minimum is for 1080p.</li></ul>
+</Guide>

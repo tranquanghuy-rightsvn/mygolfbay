@@ -1,0 +1,102 @@
+---
+import { getImage } from 'astro:assets'; import { productPhotos } from '../data/product-photos';
+const thumbs = Object.fromEntries(await Promise.all(Object.entries(productPhotos).map(async ([k, p]) => [k, { src: (await getImage({ src: p.src, width: Math.min(400, p.src.width), quality: 78 })).src, dark: !!p.dark }])));
+---
+<section class="planner" id="plan">
+<div class="wrap grid">
+<div class="intro"><h2>Your room</h2>
+<form id="pf" autocomplete="off">
+<div class="nums">
+<label for="ceiling">Ceiling (ft)<input id="ceiling" type="number" inputmode="decimal" min="6" max="20" step="0.25" value="9" /></label>
+<label for="width">Width (ft)<input id="width" type="number" inputmode="decimal" min="6" max="40" step="0.25" value="12" /></label>
+<label for="depth">Depth (ft)<input id="depth" type="number" inputmode="decimal" min="8" max="50" step="0.25" value="16" /></label>
+<label for="budget">Budget ($)<input id="budget" type="number" inputmode="numeric" min="500" max="50000" step="100" value="5000" /></label>
+</div>
+<fieldset><legend>Hit into</legend><label><input type="radio" name="setup" value="screen" checked /> Screen and projector</label><label><input type="radio" name="setup" value="net" /> Net</label></fieldset>
+<fieldset><legend>I also want</legend><label><input type="checkbox" id="gspro" /> GSPro courses</label><label><input type="checkbox" id="outdoor" /> Outdoor use</label><label><input type="checkbox" id="hasPc" /> To use a gaming PC I own</label></fieldset>
+</form></div>
+<figure><svg id="bay" role="img" aria-label="Side view of your golf bay, drawn to scale"></svg><figcaption id="verdict" aria-live="polite"></figcaption></figure>
+</div></section>
+<section class="wrap results" id="results" aria-live="polite" data-thumbs={JSON.stringify(thumbs)}></section>
+<style>
+.planner{background:var(--wash);padding-block:clamp(28px,4vw,52px)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.intro h2{margin-top:0}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nums label{font-size:15px;color:var(--soft)}
+.nums input{display:block;width:100%;margin-top:4px;padding:10px 12px;font-family:inherit;font-size:20px;font-weight:650;line-height:1.2;border:1px solid #9aa89f;border-radius:4px;background:#fff;color:var(--ink)}
+fieldset{border:0;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:2px 20px}legend{font-size:15px;color:var(--soft);padding:0;margin-bottom:2px}fieldset label{display:flex;gap:8px;align-items:center;min-height:40px}fieldset input{width:19px;height:19px;accent-color:var(--flight)}
+figure{margin:0;background:var(--room);color:#fff;padding:clamp(14px,2vw,28px);border-radius:4px}#bay{display:block;width:100%;height:auto}figcaption{margin-top:14px;font-size:17px;line-height:1.45}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style is:global>
+.results{padding-top:48px}.results h2{margin-top:0}
+.opts{display:grid;gap:0}.opt{border-top:2px solid var(--ink);padding:22px 0 26px;display:grid;grid-template-columns:200px minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:8px 32px}
+.opt h3{margin:0 0 .3em;font-size:22px}.opt p{margin:0 0 .6em;font-size:16px}.opt ul{list-style:none;margin:0;padding:0;font-size:15.5px}.opt li{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:6px 0;margin:0}.opt li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.total{font-size:34px;font-weight:780;font-stretch:112%;line-height:1.1;font-variant-numeric:tabular-nums}.in{color:var(--ok);font-weight:650}.over{color:var(--no);font-weight:650}
+.nofit{margin-top:32px}.nofit summary{cursor:pointer;font-weight:650;padding:10px 0}
+@media(max-width:860px){.opt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+import { links } from '../lib/links';
+import { plan, ceilingNote, FLIGHT, GAP, type Option, type Room } from '../lib/plan';
+const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+const thumbs: Record<string, { src: string; dark: boolean }> = JSON.parse($<HTMLElement>('#results').dataset.thumbs!);
+const KEY = 'mgb-plan';
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+const el = (tag: string, cls = '', text = '') => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const num = (id: string) => { const i = $<HTMLInputElement>('#' + id), v = parseFloat(i.value); return Math.min(+i.max, Math.max(+i.min, Number.isFinite(v) ? v : +i.defaultValue)); };
+const checked = (id: string) => $<HTMLInputElement>('#' + id).checked;
+function read(): Room { return { ceiling: num('ceiling'), width: num('width'), depth: num('depth'), budget: num('budget'), setup: $<HTMLInputElement>('input[name=setup]:checked').value as Room['setup'], gspro: checked('gspro'), hasPc: checked('hasPc'), outdoor: checked('outdoor') }; }
+function draw(r: Room, o?: Option) {
+  // All positions are in feet; s converts to pixels so the drawing stays to scale.
+  const W = 760, pad = { l: 56, r: 14, t: 16, b: 104 }, s = Math.min((W - pad.l - pad.r) / r.depth, 400 / r.ceiling), H = r.ceiling * s + pad.t + pad.b;
+  const x = (f: number) => pad.l + f * s, y = (f: number) => pad.t + (r.ceiling - f) * s, floor = y(0);
+  const flight = FLIGHT[r.setup], ball = Math.min(GAP + flight, r.depth - 2), screenH = Math.min(r.ceiling - .4, 8.4), m = o?.monitor;
+  const g = ball + 1.1, h = 5.8, dim = (a: number, b: number, t: string, row = 0) => { const yy = floor + 20 + row * 42; return `<path d="M${x(a)} ${yy - 5}v10M${x(b)} ${yy - 5}v10M${x(a)} ${yy}H${x(b)}" stroke="#a9c9b8" fill="none"/><text x="${(x(a) + x(b)) / 2}" y="${yy + (innerWidth < 700 ? 32 : 20)}" text-anchor="middle" fill="#e3efe8">${t}</text>`; };
+  const back = m?.place === 'behind' ? ball + m.behindFt : 0, over = back > r.depth;
+  const target = r.setup === 'screen' ? `<rect x="${x(GAP)}" y="${y(screenH)}" width="${Math.max(6, .3 * s)}" height="${screenH * s}" fill="url(#sky)"/><path d="M${x(GAP + .3)} ${y(screenH)}L${x(ball + 4)} ${floor}H${x(GAP + .3)}Z" fill="#8fd3ff" opacity=".10"/>` : `<path d="M${x(GAP + .3)} ${floor}V${y(Math.min(7, r.ceiling - .3))}Q${x(GAP - .5)} ${y(4)} ${x(GAP + .3)} ${floor}" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-dasharray="3 3"/>`;
+  $('#bay').setAttribute('viewBox', `0 0 ${W} ${Math.round(H)}`);
+  $('#bay').innerHTML = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ec3ff"/><stop offset=".62" stop-color="#d8f1ff"/><stop offset=".64" stop-color="#53b86f"/><stop offset="1" stop-color="#2e9e5b"/></linearGradient></defs>
+<g font-size="${innerWidth < 700 ? 32 : 17}" font-family="inherit"><rect x="${x(0)}" y="${pad.t}" width="${r.depth * s}" height="${r.ceiling * s}" fill="#24493a"/>${target}
+<path d="M${x(0)} ${pad.t}V${floor}H${x(r.depth)}V${pad.t}Z" fill="none" stroke="#fff" stroke-width="3"/>
+${r.ceiling > 9 ? `<path d="M${x(0)} ${y(9)}H${x(r.depth)}" stroke="#a9c9b8" stroke-dasharray="4 6"/><text x="${x(r.depth) - 8}" y="${y(9) + (innerWidth < 700 ? 32 : 19)}" text-anchor="end" fill="#e3efe8">9 ft usual minimum</text>` : ''}
+<rect x="${x(ball - 1.2)}" y="${floor - 5}" width="${Math.min(4.2, r.depth - ball + 1.1) * s}" height="5" fill="#2e9e5b"/>
+<path d="M${x(g + 1.5)} ${y(h * .62)}A${3.6 * s} ${3.6 * s} 0 0 0 ${x(g - .4)} ${y(Math.min(8.6, r.ceiling + .4))}" fill="none" stroke="#a9c9b8" stroke-dasharray="5 5"/>
+<g stroke="#fff" stroke-width="${.42 * s}" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M${x(g + .1)} ${y(.25)}L${x(g + .25)} ${y(1.6)}L${x(g + .35)} ${y(2.9)}"/><path d="M${x(g + .75)} ${y(.25)}L${x(g + .6)} ${y(1.6)}L${x(g + .35)} ${y(2.9)}"/><path stroke-width="${.6 * s}" d="M${x(g + .35)} ${y(2.95)}L${x(g + .05)} ${y(4.4)}"/><path stroke-width="${.26 * s}" d="M${x(g)} ${y(4.4)}L${x(g - .45)} ${y(2.95)}"/></g><circle cx="${x(g - .12)}" cy="${y(5.35)}" r="${.44 * s}" fill="#fff"/>
+<path d="M${x(g - .45)} ${y(2.95)}L${x(ball + .16)} ${y(.15)}" stroke="#cfe0d6" stroke-width="3"/>
+<path class="fly" pathLength="1" d="M${x(ball)} ${y(.25)}Q${x((ball + GAP) / 2)} ${y(2.6)} ${x(GAP + .3)} ${y(Math.min(4.6, r.ceiling - 1))}" fill="none" stroke="#ff5a36" stroke-width="3.5"/><circle cx="${x(ball)}" cy="${y(.22)}" r="${Math.max(4, .16 * s)}" fill="#fff"/>
+${m ? (m.place === 'behind' ? (over ? '' : `<rect x="${x(back) - 6}" y="${floor - 18}" width="12" height="18" rx="2" fill="#ff5a36"/>`) : `<rect x="${x(ball) - 24}" y="${floor - 24}" width="13" height="19" rx="2" fill="#ff5a36"/>`) : ''}
+<text transform="translate(${pad.l - 14} ${(pad.t + floor) / 2}) rotate(-90)" text-anchor="middle" fill="#e3efe8">${r.ceiling} ft ceiling</text>
+${dim(GAP, ball, `${+(ball - GAP).toFixed(2)} ft ball flight`)}${m?.place === 'behind' && !over ? dim(ball, back, `${m.behindFt} ft to monitor`) : ''}${dim(0, r.depth, `${r.depth} ft depth`, 1)}</g>`;
+}
+function option(o: Option, r: Room) {
+  const t = thumbs[o.monitor.id], pic = el('div', 'pphoto' + (t.dark ? ' dark' : '')), im = el('img') as HTMLImageElement; im.src = t.src; im.alt = o.monitor.name; im.loading = 'lazy'; const frame = el('div'); frame.append(im); pic.append(frame);
+  const box = el('div', 'opt'), a = el('div'), b = el('ul'), c = el('div');
+  a.append(el('h3', '', o.monitor.name), el('p', '', o.monitor.good), el('p', 'small', 'Watch for: ' + o.monitor.catch));
+  o.items.forEach((i) => { const li = el('li'), n = el('span'); if (i.id === 'plan') n.textContent = i.name; else { const a = el('a', '', i.name) as HTMLAnchorElement; a.href = links(i.id).best; a.target = '_blank'; a.rel = 'sponsored nofollow noopener'; n.append(a); } const pt = thumbs[i.id], ph = el('i', 'pthumb' + (pt?.dark ? ' dark' : '')); if (pt) { const g = el('img') as HTMLImageElement; g.src = pt.src; g.alt = ''; g.loading = 'lazy'; ph.append(g); } li.append(ph, n, el('span', '', usd(i.price))); b.append(li); });
+  c.append(el('div', 'total', usd(o.total)), el('p', o.inBudget ? 'in' : 'over', o.inBudget ? `${usd(r.budget - o.total)} under budget` : `${usd(o.total - r.budget)} over budget`));
+  if (o.yearly) c.append(el('p', 'small', `Includes ${usd(o.yearly)} that repeats every year.`));
+  const buy = links(o.monitor.id), btn = el('a', 'btn', buy.amazon ? 'See price on Amazon' : `See it at ${buy.host}`) as HTMLAnchorElement; btn.href = buy.best; btn.target = '_blank'; btn.rel = 'sponsored nofollow noopener'; const row = el('p'); row.append(btn); c.append(row);
+  const link = el('a', '', 'See the specs') as HTMLAnchorElement; link.href = '/launch-monitors/#' + o.monitor.id; c.append(link); box.append(pic, a, b, c); return box;
+}
+function update() {
+  const r = read(), all = plan(r), fit = all.filter((o) => o.fits), good = fit.filter((o) => o.inBudget), show = good.length ? good : fit.slice(0, 2), note = ceilingNote(r.ceiling);
+  draw(r, show[0]);
+  $('#verdict').textContent = `${note.text} ${fit.length ? `${fit.length} of ${all.length} launch monitors fit this room and your choices, and ${good.length || 'none'} ${good.length === 1 ? 'stays' : 'stay'} within ${usd(r.budget)}.` : 'No setup we list fits this room. Try a net or a deeper space.'}`;
+  const out = $('#results'); out.textContent = '';
+  if (show.length) { out.append(el('h2', '', good.length ? 'Setups that fit your room and budget' : 'Nothing fits your budget yet. These come closest'), el('p', 'small', 'Cheapest first. Prices were checked on December 23, 2026 and leave out tax, shipping, flooring and wiring. Store links may earn us a commission. A gaming PC is a $1,000 allowance.')); const box = el('div', 'opts'); show.forEach((o) => box.append(option(o, r))); out.append(box); }
+  const rest = all.filter((o) => !show.includes(o));
+  if (rest.length) { const d = el('details', 'nofit'), ul = el('ul'); d.append(el('summary', '', `See the ${rest.length} we ruled out, and why`)); rest.forEach((o) => ul.append(el('li', '', `${o.monitor.name}: ${o.fits ? `${usd(o.total)} in total, over your budget.` : o.why.join(' ')}`))); d.append(ul); out.append(d); }
+  try { localStorage.setItem(KEY, JSON.stringify(r)); } catch { /* storage blocked: the planner still works */ }
+}
+// Start from the last plan saved in this browser. Older links with ?c=9&w=12 still work, then the address is cleaned.
+const FIELDS = ['ceiling', 'width', 'depth', 'budget'] as const, FLAGS = ['gspro', 'outdoor', 'hasPc'] as const;
+function saved(): Record<string, unknown> { try { const v = JSON.parse(localStorage.getItem(KEY) ?? '{}'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } }
+const url = new URL(location.href), q = url.searchParams, old = q.has('c') && q.has('w');
+const start: Record<string, unknown> = old ? { ceiling: q.get('c'), width: q.get('w'), depth: q.get('d'), budget: q.get('b'), setup: q.get('s'), ...Object.fromEntries(FLAGS.map((k) => [k, q.has(k)])) } : saved();
+if (old) { ['c', 'w', 'd', 'b', 's', ...FLAGS].forEach((k) => q.delete(k)); history.replaceState(null, '', url); }
+FIELDS.forEach((id) => { const v = parseFloat(String(start[id])); if (Number.isFinite(v)) $<HTMLInputElement>('#' + id).value = String(v); });
+if (start.setup === 'net' || start.setup === 'screen') $<HTMLInputElement>(`input[name=setup][value=${start.setup}]`).checked = true;
+FLAGS.forEach((k) => { if (typeof start[k] === 'boolean') $<HTMLInputElement>('#' + k).checked = start[k] as boolean; });
+$('#pf').addEventListener('input', update); matchMedia('(max-width: 699px)').addEventListener('change', update); $('#pf').addEventListener('submit', (e) => e.preventDefault()); update();
+</script>

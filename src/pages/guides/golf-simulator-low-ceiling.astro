@@ -1,0 +1,21 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Scene from '../../components/Scene.astro';
+import MonitorTable from '../../components/MonitorTable.astro';
+---
+<Guide title="Golf simulator with a low ceiling: what works under 9 ft" description="Basement golf simulator with a low ceiling? See what changes at 8, 8.5 and 9 ft, how to test your swing, and which gear saves height.">
+<section class="short"><h2>Short answer</h2><p>Nine feet is the usual minimum for a full swing, and 10 ft is comfortable for most golfers. Between 8 and 9 ft, some golfers can swing irons but not a driver. Your height, posture and swing decide it, so test before you buy.</p></section>
+<h2>Test your swing in five minutes</h2>
+<ol class="steps plain"><li>Stand where the ball will go, on something as thick as your mat.</li><li>Ask someone to watch from the side, well out of reach.</li><li>Swing a wedge in slow motion and note the gap at the highest point.</li><li>Repeat with a 7-iron and then a driver.</li><li>If any club comes within a few inches, treat that club as too long for the room.</li></ol>
+<p>You swing higher at full speed than in slow motion. You also stand up more when you are tired. Leave a margin.</p>
+<h2>What to expect at each height</h2>
+<Scene spec={{ depth: 18, ceiling: 10.4, setup: 'net', flight: 8, lines: [{ ft: 10, label: '10 ft: comfortable for most' }, { ft: 9, label: '9 ft: usual minimum' }, { ft: 8, label: '8 ft: often irons only' }] }} alt="Golfer with ceiling heights of 8, 9 and 10 ft marked" caption="Heights are to scale. The dashed swing arc is an example, not your swing." />
+<div class="scroll"><table><thead><tr><th>Clear height</th><th>What it usually means</th></tr></thead><tbody><tr><td>10 ft or more</td><td>Comfortable for most golfers with every club</td></tr><tr><td>9 to 10 ft</td><td>The usual minimum. Tall golfers should test the driver</td></tr><tr><td>8 to 9 ft</td><td>Often irons and wedges only</td></tr><tr><td>Under 8 ft</td><td>Putting and chipping. Take full swings somewhere else</td></tr></tbody></table></div>
+<h2>Gear that saves height</h2>
+<ul class="tiles"><li><strong>Put the launch monitor on the floor</strong> Ceiling units need height too. Shop Indoor Golf lists 9 ft or more for the overhead models in its chart. The Square and Garmin R50 sit on the floor beside the ball.</li><li><strong>Move the projector</strong> A very short-throw model can sit forward of your swing. A floor mount in a protective case is another option.</li><li><strong>Choose a thinner stance platform</strong> Every inch under your feet comes off the ceiling.</li><li><strong>Use a wider, shorter picture</strong> A 16:9 picture needs less height than 4:3.</li></ul>
+<MonitorTable ids={['square','r50','gc3']} />
+<h2>Can you make more height?</h2>
+<p>Sometimes you can swing between joists, or move a light, duct or pipe. Never cut a joist or beam without a structural engineer. You may also need a permit. Get a quote first, because the work can cost more than the simulator.</p>
+<h2>When to choose another space</h2>
+<p>If your 7-iron does not clear the ceiling, a simulator there will teach you to hold back your swing. Compare your <a href="/guides/garage-golf-simulator/">garage</a>, or put a net outdoors and use a portable monitor.</p>
+</Guide>

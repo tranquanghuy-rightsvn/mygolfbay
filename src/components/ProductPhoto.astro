@@ -1,0 +1,7 @@
+---
+import { Image } from 'astro:assets'; import { productPhotos } from '../data/product-photos'; import { byId } from '../data/products';
+const { id, small = false } = Astro.props as { id: string; small?: boolean };
+const p = productPhotos[id];
+---
+{small ? <span class:list={['pthumb', p.dark && 'dark']}><Image src={p.src} alt="" width={Math.min(120, p.src.width)} quality={75} /></span>
+: <figure class:list={['pphoto', p.dark && 'dark']}><div><Image src={p.src} alt={p.alt ?? `${byId(id).name} launch monitor`} widths={[...new Set([Math.min(360, p.src.width), Math.min(720, p.src.width)])]} sizes="340px" quality={80} /></div><figcaption>Photo: {p.by}</figcaption></figure>}

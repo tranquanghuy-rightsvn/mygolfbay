@@ -1,0 +1,11 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { plan, needDepth, enclosure, ceilingNote } from '../src/lib/plan.ts'; import { byId } from '../src/data/products.ts';
+const base = { ceiling: 9, width: 12, depth: 16, budget: 5000, setup: 'screen', gspro: false, hasPc: false, outdoor: false };
+test('radar needs unit distance + flight + gap', () => { assert.equal(needDepth(byId('r10'), 'net'), 15); assert.equal(needDepth(byId('mevo'), 'screen'), 19); });
+test('short room rejects radar, keeps camera', () => { const o = plan({ ...base, depth: 13 }); assert.equal(o.find(x => x.monitor.id === 'r10').fits, false); assert.equal(o.find(x => x.monitor.id === 'square').fits, true); });
+test('totals add up and fitting options come first', () => { const o = plan(base); for (const x of o) assert.equal(x.total, Math.round(x.items.reduce((s, i) => s + i.price, 0))); const f = o.map(x => x.fits); assert.deepEqual(f, [...f].sort((a, b) => b - a)); });
+test('GSPro adds PC, licence and maker plan', () => { const l = plan({ ...base, gspro: true }).find(x => x.monitor.id === 'launchpro'); assert.equal(l.yearly, 849); assert.ok(l.items.some(i => i.id === 'pc')); assert.ok(!plan({ ...base, gspro: true, hasPc: true })[0].items.some(i => i.id === 'pc')); });
+test('unconfirmed GSPro is ruled out; bundled licence is not double counted', () => { const o = plan({ ...base, depth: 25, gspro: true }); assert.equal(o.find(x => x.monitor.id === 'r10').fits, false); const u = o.find(x => x.monitor.id === 'eyeminilite'); assert.equal(u.yearly, 299); assert.ok(!u.items.some(i => i.id === 'gspro')); });
+test('outdoor hides indoor-only units', () => assert.ok(!plan({ ...base, outdoor: true }).some(x => x.monitor.indoorOnly)));
+test('narrow room has no enclosure', () => { assert.equal(enclosure(8), null); assert.equal(plan({ ...base, width: 8 }).some(x => x.fits), false); assert.ok(plan({ ...base, width: 8, setup: 'net' }).some(x => x.fits)); });
+test('ceiling notes', () => assert.deepEqual([10, 9, 8.5, 7].map(c => ceilingNote(c).level), ['good', 'good', 'warn', 'bad']));

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import { crumbs } from '../lib/schema'; import { CONTACT_EMAIL } from '../data/config';
+---
+<Base title="About My Golf Bay" description="What My Golf Bay does, how the bay planner works out what fits your room, and how we choose the golf simulator gear we recommend." schema={[crumbs(['About', '/about/'])]}><div class="wrap" style="padding-top:28px"><article class="guide"><h1>About My Golf Bay</h1>
+<p class="lede">My Golf Bay helps you plan a home golf simulator that fits your room and budget.</p>
+<p>A golf bay is a set of parts that must work together in a fixed space. We compare manufacturer specs, room requirements and prices, then turn them into to-scale plans. Our recommendations are based on published specs, not hands-on testing.</p>
+<h2>How the planner works</h2><p>For units behind the ball, we add the shortest listed distance behind the ball, the ball flight and a 1 ft gap. We use 8 ft of ball flight for a net and 10 ft for a screen. For units beside the ball, we use 13 ft for a screen setup and 12 ft for a net. The result is a minimum, and more room is better.</p><p>The planner sorts by fit, then budget, then total price. Commission does not change the order. Always test your swing in the real space before you buy.</p>
+<h2>Prices</h2><p>Prices change often. Each guide shows the date we checked, and the seller’s page always has the current price.</p>
+{CONTACT_EMAIL && <><h2>Contact</h2><p>Questions, corrections or partnerships: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p></>}
+</article></div></Base>

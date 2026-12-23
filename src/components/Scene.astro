@@ -1,0 +1,6 @@
+---
+import { scene, type SceneSpec } from '../lib/scene';
+const { spec, alt, caption } = Astro.props as { spec: SceneSpec; alt: string; caption?: string };
+const s = scene(spec);
+---
+<figure class="scene"><svg viewBox={s.viewBox} role="img" aria-label={alt} set:html={s.body} />{caption && <figcaption>{caption}</figcaption>}</figure>

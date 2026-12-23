@@ -1,0 +1,5 @@
+---
+const { items, unit = '$' } = Astro.props as { items: { name: string; value: number; show?: string; note?: string }[]; unit?: string };
+const max = Math.max(...items.map((i) => i.value));
+---
+<ul class="bars">{items.map((i) => <li><p><strong>{i.name}</strong><b>{i.show ?? unit + i.value.toLocaleString('en-US')}</b></p><div aria-hidden="true"><i style={`width:${(i.value / max) * 100}%`} /></div>{i.note && <small>{i.note}</small>}</li>)}</ul>
