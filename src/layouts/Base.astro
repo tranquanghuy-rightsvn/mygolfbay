@@ -50,7 +50,15 @@ window.dataLayer=window.dataLayer||[];addEventListener('load',function(){(window
 <script>
 const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!, menu = document.querySelector<HTMLElement>('#menu')!;
 const set = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); menu.classList.toggle('open', open); if (!open) shut(); };
-const shut = () => menu.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((d) => { d.open = false; });
+// With a mouse on wide screens groups open on hover, after short delays. A click keeps the group open; touch and keyboard only click.
+let hov: HTMLDetailsElement | null = null, timer = 0;
+const shut = () => { clearTimeout(timer); hov = null; menu.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((d) => { d.open = false; }); };
+const canHover = matchMedia('(min-width: 1041px) and (hover: hover) and (pointer: fine)');
+menu.querySelectorAll<HTMLDetailsElement>('details').forEach((d) => {
+  d.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse' || !canHover.matches) return; clearTimeout(timer); if (!d.open) timer = window.setTimeout(() => { d.open = true; hov = d; }, 100); });
+  d.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(timer); if (hov) timer = window.setTimeout(shut, 250); });
+  d.querySelector('summary')!.addEventListener('click', (e) => { clearTimeout(timer); if (hov === d) e.preventDefault(); hov = null; });
+});
 btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const d = menu.querySelector('details[open]'); if (d) { shut(); d.querySelector('summary')!.focus(); } else if (menu.classList.contains('open')) { set(false); btn.focus(); } });
 document.addEventListener('click', (e) => { const t = e.target as Element; if (!t.closest('#menu, .menu-btn') || t.closest('#menu a')) set(false); });
