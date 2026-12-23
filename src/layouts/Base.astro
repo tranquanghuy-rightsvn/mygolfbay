@@ -1,7 +1,8 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles.css';
-import { AMAZON_TAG, CONTACT_EMAIL } from '../data/config';
+import { Image } from 'astro:assets'; import logo from '../assets/logo.webp'; import font from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import { AMAZON_TAG, CONTACT_EMAIL, GTM_ID } from '../data/config';
 interface Props { title: string; description: string; schema?: object[]; type?: string; image?: string; imageAlt?: string; imageSize?: [number, number]; noindex?: boolean; modified?: string; published?: string }
 const { title, description, schema = [], type = 'website', image = '/og.jpg', imageAlt = 'My Golf Bay home golf simulator planner', imageSize = [1200, 630], noindex = false, modified, published } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -14,10 +15,12 @@ const nav = [['/', 'Plan a bay'], ['/launch-monitors/', 'Launch monitors'], ['/g
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+{GTM_ID && <script is:inline define:vars={{ GTM_ID }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',GTM_ID);</script>}
 <title>{full}</title>
 <meta name="description" content={description} />
 {noindex ? <meta name="robots" content="noindex" /> : <><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /><link rel="canonical" href={url} /><meta property="og:url" content={url} /></>}
 <meta name="theme-color" content="#ffffff" />
+<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -27,16 +30,17 @@ const nav = [['/', 'Plan a bay'], ['/launch-monitors/', 'Launch monitors'], ['/g
 {schema.map((s) => <script is:inline type="application/ld+json" set:html={JSON.stringify(s).replace(/</g, '\\u003c')} />)}
 </head>
 <body>
+{GTM_ID && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top wrap">
-  <a class="logo" href="/"><img src="/logo.webp" alt="" width="49" height="48" />My Golf Bay</a>
+  <a class="logo" href="/"><Image src={logo} alt="" width={49} densities={[1, 2, 3]} quality={88} loading="eager" />My Golf Bay</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
   <nav id="menu" aria-label="Main">{nav.map(([h, t]) => <a href={h} aria-current={Astro.url.pathname === h ? 'page' : undefined}>{t}</a>)}</nav>
 </header>
 <main id="main"><slot /></main>
 <footer><div class="wrap">
   <div class="foot">
-    <div class="foot-brand"><a class="logo" href="/"><img src="/logo.webp" alt="" width="65" height="64" loading="lazy" />My Golf Bay</a><p>Plan a home golf simulator that fits your room and your budget.</p><a class="btn" href="/">Plan my bay</a></div>
+    <div class="foot-brand"><a class="logo" href="/"><Image src={logo} alt="" width={65} densities={[1, 2, 3]} quality={88} />My Golf Bay</a><p>Plan a home golf simulator that fits your room and your budget.</p><a class="btn" href="/">Plan my bay</a></div>
     <nav aria-label="Popular guides"><p>Popular guides</p><a href="/guides/best-golf-simulator-for-home/">Best golf simulator for home</a><a href="/guides/golf-simulator-cost/">Golf simulator cost</a><a href="/guides/garage-golf-simulator/">Garage golf simulator</a><a href="/guides/best-budget-golf-simulator/">Best budget golf simulator</a></nav>
     <nav aria-label="Equipment"><p>Equipment</p><a href="/launch-monitors/">Launch monitors</a><a href="/guides/best-projector-for-golf-simulator/">Projectors</a><a href="/guides/golf-impact-screen/">Impact screens</a><a href="/guides/best-golf-hitting-mats/">Hitting mats</a></nav>
     <nav aria-label="Site"><p>My Golf Bay</p><a href="/about/">About</a><a href="/affiliate-disclosure/">Affiliate disclosure</a><a href="/privacy/">Privacy</a>{CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>Contact</a>}<a href="/guides/">All guides</a></nav>

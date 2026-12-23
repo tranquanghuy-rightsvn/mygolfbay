@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'; import { website, org } from '../lib/s
 const schema = [website, { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'My Golf Bay planner', url: Astro.site!.href, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', publisher: org, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } }];
 ---
 <Base title="Home golf simulator planner by room and budget" description="Enter your room size and budget to see which home golf simulator setups fit, with a scale drawing, a full parts list and the total cost." {schema}>
-<section class="hero"><Image src={photos.simRoom.src} alt={photos.simRoom.alt} widths={[800, 1200, 1600]} sizes="100vw" quality={70} loading="eager" fetchpriority="high" />
+<section class="hero"><Image src={photos.simRoom.src} alt={photos.simRoom.alt} widths={[640, 900, 1280, 1600]} sizes="(max-width: 900px) 108vw, 100vw" quality={76} loading="eager" fetchpriority="high" />
 <div class="wrap"><h1>Will a golf simulator fit your room?</h1><p>Enter your room size and budget. See what fits, drawn to scale, and what the whole setup costs.</p><a class="btn" href="#plan">Plan my bay</a></div></section>
 <Planner />
 <noscript><p class="wrap">The planner needs JavaScript. You can still read the <a href="/launch-monitors/">launch monitor comparison</a> and the guides below.</p></noscript>

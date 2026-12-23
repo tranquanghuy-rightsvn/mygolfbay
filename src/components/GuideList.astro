@@ -1,13 +1,13 @@
 ---
 // Five guides carry a photo ; the rest are a list with small photos. No picture repeats on the page.
-import { Image } from 'astro:assets'; import { guides } from '../data/guides'; import { photos, guidePhoto, type PhotoId } from '../data/photos';
+import { Image } from 'astro:assets'; import { frame } from '../lib/img'; import { guides } from '../data/guides'; import { photos, guidePhoto, type PhotoId } from '../data/photos';
 const lead: [string, PhotoId][] = [['best-golf-simulator-for-home', 'roomUneekor'], ['garage-golf-simulator', 'roomGarage'], ['best-golf-launch-monitor', 'roomMevo'], ['best-golf-hitting-mats', 'roomMat'], ['best-budget-golf-simulator', 'roomSquare']];
 const cards = lead.map(([slug, id]) => ({ ...guides.find((g) => g.slug === slug)!, p: photos[id] }));
 const { short = false } = Astro.props as { short?: boolean };
 const rest = guides.filter((g) => !lead.some(([s]) => s === g.slug)).slice(0, short ? 6 : undefined);
 ---
-<div class="cards">{cards.map((g, i) => <a class:list={['card', i === 0 && 'big']} href={`/guides/${g.slug}/`}><Image src={g.p.src} alt="" widths={[400, 700, 1000]} sizes={i === 0 ? '(max-width: 860px) 100vw, 560px' : '(max-width: 860px) 45vw, 300px'} quality={66} style={`object-position:${g.p.pos}`} /><strong>{g.title}</strong><span>{g.text}</span></a>)}</div>
-<ul class="more">{rest.map((g) => <li><Image src={photos[guidePhoto[g.slug]].src} alt="" width={240} height={160} fit="cover" quality={66} /><a href={`/guides/${g.slug}/`}>{g.title}</a><span>{g.text}</span></li>)}</ul>
+<div class="cards">{cards.map((g, i) => <a class:list={['card', i === 0 && 'big']} href={`/guides/${g.slug}/`}><Image src={g.p.src} alt={g.p.alt} {...(i === 0 ? frame(g.p.src, 6 / 5, [420, 700, 1120]) : frame(g.p.src, 3 / 2, [200, 360, 560, 760]))} position={g.p.pos} sizes={i === 0 ? '(max-width: 860px) calc(100vw - 40px), 560px' : '(max-width: 860px) 45vw, 290px'} quality={76} /><strong>{g.title}</strong><span>{g.text}</span></a>)}</div>
+<ul class="more">{rest.map((g) => <li><Image src={photos[guidePhoto[g.slug]].src} alt={photos[guidePhoto[g.slug]].alt} {...frame(photos[guidePhoto[g.slug]].src, 3 / 2, [108, 216, 324])} position={photos[guidePhoto[g.slug]].pos} sizes="108px" quality={80} /><a href={`/guides/${g.slug}/`}>{g.title}</a><span>{g.text}</span></li>)}</ul>
 {short && <p class="all"><a href="/guides/">See all {guides.length} guides</a></p>}
 <style>
 .all{margin:22px 0 0;font-weight:650}

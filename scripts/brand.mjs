@@ -9,7 +9,7 @@ async function cut(file) { // clear near-invisible background haze, then crop to
 }
 const clear = { r: 0, g: 0, b: 0, alpha: 0 };
 const logo = await cut('brand/logo-original.png'), icon = await cut('brand/favicon-original.png');
-console.log(await logo.clone().resize({ height: 144 }).webp({ quality: 88 }).toFile('public/logo.webp'));
+console.log(await logo.clone().resize({ height: 220 }).webp({ lossless: true }).toFile('src/assets/logo.webp'));
 const png = (n) => icon.clone().resize(n, n, { fit: 'contain', background: clear }).png().toBuffer();
 writeFileSync('public/favicon-96.png', await png(96));
 await sharp(await png(156)).extend({ top: 12, bottom: 12, left: 12, right: 12, background: clear }).flatten({ background: '#fff' }).png().toFile('public/apple-touch-icon.png');

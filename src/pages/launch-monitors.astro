@@ -7,7 +7,7 @@ const guide: Record<string, string> = { r10: 'garmin-r10-golf-simulator', mlm2pr
 <div class="wrap" style="padding-top:28px"><h1>Golf launch monitor comparison</h1>
 <p style="max-width:70ch">Radar units sit behind you and need a long room. Camera units sit beside the ball and suit short ones. Prices and specs were checked {CHECKED}.</p>
 <MonitorTable full />
-<div class="mid"><Photo id="monitor" ratio="1 / 1" /></div>
+<div class="mid"><Photo id="monitor" ratio="1 / 1" sizes="(max-width: 600px) calc(100vw - 40px), 560px" /></div>
 <h2>What to know about each one</h2>
 <div class="mons">{monitors.map((m) => <section id={m.id}><ProductPhoto id={m.id} /><h3>{m.name}</h3><p>{m.good}</p><p><strong>Watch for:</strong> {m.catch}</p><p class="small">{m.planNote}</p>{guide[m.id] && <p><a href={`/guides/${guide[m.id]}/`}>Read the {m.name} guide</a></p>}<Buy id={m.id} /><p class="vlink"><a href={`https://www.youtube.com/watch?v=${videos[m.id].id}`} rel="nofollow noopener" target="_blank">Watch the video on YouTube</a></p></section>)}</div><details class="refs"><summary>Sources</summary><ul>{monitors.map((m) => <li><a href={m.source} rel="nofollow noopener" target="_blank">{m.name}: main source</a></li>)}<li><a href={PLACEMENT_SOURCE} rel="nofollow noopener" target="_blank">Shop Indoor Golf: placement and room chart</a></li></ul></details></div></Base>
 <style>.mid{max-width:560px;margin:40px auto 0;text-align:center}.mons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px 48px}.mons section{border-top:1px solid var(--line);padding:18px 0 22px;scroll-margin-top:16px}.mons h3{margin:0 0 .4em}.mons p{margin-bottom:.7em}</style>
