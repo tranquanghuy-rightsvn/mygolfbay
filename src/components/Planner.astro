@@ -1,9 +1,11 @@
 ---
-import { getImage } from 'astro:assets'; import type { ImageMetadata } from 'astro'; import { inside } from '../lib/img'; import { monitors } from '../data/products'; import { productPhotos } from '../data/product-photos';
+import { getImage } from 'astro:assets'; import type { ImageMetadata } from 'astro'; import { inside } from '../lib/img'; import { monitors, parts } from '../data/products'; import { productPhotos } from '../data/product-photos';
 const make = async (src: ImageMetadata, w: number, h: number) => { const f = inside(src, w, h), im = await getImage({ src, width: f.widths.at(-1), widths: f.widths, quality: 84 }); return [im.src, im.srcSet.attribute, `${f.css}px`]; };
 const thumbs = Object.fromEntries(await Promise.all(Object.entries(productPhotos).map(async ([k, p]) => [k, { s: await make(p.src, 58, 48), b: monitors.some((m) => m.id === k) ? await make(p.src, 292, 185) : undefined, dark: !!p.dark }])));
 ---
 <section class="planner" id="plan">
+<div class="wrap">
+<ol class="how3"><li>Enter your room size and budget.</li><li>We check {monitors.length} launch monitors, the devices that track your shot, and show which fit.</li><li>You get the price of the whole setup, not only the monitor.</li></ol></div>
 <div class="wrap grid">
 <div class="intro"><h2>Your room</h2>
 <form id="pf" autocomplete="off">
@@ -14,11 +16,15 @@ const thumbs = Object.fromEntries(await Promise.all(Object.entries(productPhotos
 <label for="budget">Budget ($)<input id="budget" type="number" inputmode="numeric" min="500" max="50000" step="100" value="5000" /></label>
 </div>
 <fieldset><legend>Hit into</legend><label><input type="radio" name="setup" value="screen" checked /> Screen and projector</label><label><input type="radio" name="setup" value="net" /> Net</label></fieldset>
-<fieldset><legend>I also want</legend><label><input type="checkbox" id="gspro" /> GSPro courses</label><label><input type="checkbox" id="outdoor" /> Outdoor use</label><label><input type="checkbox" id="hasPc" /> To use a gaming PC I own</label></fieldset>
-</form></div>
-<figure><svg id="bay" role="img" aria-label="Side view of your golf bay, drawn to scale"></svg><figcaption id="verdict" aria-live="polite"></figcaption></figure>
+<fieldset class="extras"><legend>Optional</legend>
+<label><input type="checkbox" id="gspro" aria-describedby="gspro-h" /><span>Play GSPro courses<small id="gspro-h">Popular golf course software. Needs a gaming PC and ${parts.gspro.price} a year.</small></span></label>
+<label><input type="checkbox" id="outdoor" aria-describedby="outdoor-h" /><span>Use it outdoors too<small id="outdoor-h">Hides monitors made for indoor use only.</small></span></label>
+<label><input type="checkbox" id="hasPc" aria-describedby="hasPc-h" /><span>I already own a gaming PC<small id="hasPc-h">Takes the PC, about ${parts.pc.price.toLocaleString('en-US')}, off setups that need one.</small></span></label></fieldset>
+</form>
+<div class="answer"><div role="status"><strong id="sum"></strong><span id="change"></span></div><a href="#results" id="jump">See the setups</a></div></div>
+<figure><svg id="bay" role="img" aria-label="Side view of your golf bay, drawn to scale"></svg><figcaption id="verdict"></figcaption></figure>
 </div></section>
-<section class="wrap results" id="results" aria-live="polite" data-thumbs={JSON.stringify(thumbs)}></section>
+<section class="wrap results" id="results" data-thumbs={JSON.stringify(thumbs)}></section>
 <style>
 .planner{background:var(--wash);padding-block:clamp(28px,4vw,52px)}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
@@ -26,8 +32,11 @@ const thumbs = Object.fromEntries(await Promise.all(Object.entries(productPhotos
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nums label{font-size:15px;color:var(--soft)}
 .nums input{display:block;width:100%;margin-top:4px;padding:10px 12px;font-family:inherit;font-size:20px;font-weight:650;line-height:1.2;border:1px solid #9aa89f;border-radius:4px;background:#fff;color:var(--ink)}
 fieldset{border:0;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:2px 20px}legend{font-size:15px;color:var(--soft);padding:0;margin-bottom:2px}fieldset label{display:flex;gap:8px;align-items:center;min-height:40px}fieldset input{width:19px;height:19px;accent-color:var(--flight)}
+.how3{list-style:none;counter-reset:n;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 32px;font-size:16px;line-height:1.45}.how3 li{counter-increment:n;display:flex;gap:10px;margin:0}.how3 li::before{content:counter(n);font-size:22px;font-weight:780;line-height:1.05;color:var(--link)}
+.extras{display:grid;gap:10px}.extras label{align-items:flex-start;line-height:1.35}.extras input{flex:none;margin:2px 0 0}.extras small{display:block;font-size:14.5px;color:var(--soft)}
+.answer{margin-top:20px;padding-top:16px;border-top:2px solid var(--ink)}.answer strong{display:block;font-size:22px;line-height:1.25}#change{display:block;margin-top:6px;font-size:16px;line-height:1.45}#change:empty{display:none}#jump{display:inline-block;padding:10px 0;font-weight:650}
 figure{margin:0;background:var(--room);color:#fff;padding:clamp(14px,2vw,28px);border-radius:4px}#bay{display:block;width:100%;height:auto}figcaption{margin-top:14px;font-size:17px;line-height:1.45}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.grid,.how3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style is:global>
 .results{padding-top:48px}.results h2{margin-top:0}
@@ -39,7 +48,7 @@ figure{margin:0;background:var(--room);color:#fff;padding:clamp(14px,2vw,28px);b
 </style>
 <script>
 import { links } from '../lib/links';
-import { plan, ceilingNote, swingNote, FLIGHT, GAP, type Option, type Room } from '../lib/plan';
+import { plan, changeNote, ceilingNote, swingNote, FLIGHT, GAP, type Option, type Room } from '../lib/plan';
 const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
 type Pic = [string, string, string];
 const fill = (im: HTMLImageElement, [src, set, sizes]: Pic) => { im.loading = 'lazy'; im.decoding = 'async'; im.sizes = sizes; im.srcset = set; im.src = src; };
@@ -82,14 +91,20 @@ function option(o: Option, r: Room) {
   const buy = links(o.monitor.id), btn = el('a', 'btn', buy.amazon ? 'See price on Amazon' : `See it at ${buy.host}`) as HTMLAnchorElement; btn.href = buy.best; btn.target = '_blank'; btn.rel = 'sponsored nofollow noopener'; const row = el('p'); row.append(btn); c.append(row);
   const link = el('a', '', 'See the specs') as HTMLAnchorElement; link.href = '/launch-monitors/#' + o.monitor.id; c.append(link); box.append(pic, a, b, c); return box;
 }
+let last: Room | null = null;
 function update() {
   const r = read(), all = plan(r), fit = all.filter((o) => o.fits), good = fit.filter((o) => o.inBudget), show = good.length ? good : fit.slice(0, 2), note = ceilingNote(r.ceiling);
   draw(r, show[0]);
   $('#verdict').textContent = `${note.text} ${swingNote(r)} ${fit.length ? `${fit.length} of ${all.length} launch monitors fit this room and your choices, and ${good.length || 'none'} ${good.length === 1 ? 'stays' : 'stay'} within ${usd(r.budget)}.` : 'No setup we list fits this room. See the reasons below.'}`;
+  $('#sum').textContent = good.length ? `${good.length} ${good.length === 1 ? 'setup fits' : 'setups fit'}, from ${usd(good[0].total)}` : fit.length ? `Nothing fits ${usd(r.budget)} yet. The closest costs ${usd(fit[0].total)}` : 'No setup we list fits this room';
+  $('#jump').textContent = fit.length ? 'See the setups' : 'See why';
+  // Typing a number changes the total above. Only a changed choice gets its own explanation.
+  const chose = last && (['setup', 'gspro', 'outdoor', 'hasPc'] as const).some((k) => last![k] !== r[k]);
+  $('#change').textContent = chose ? changeNote(last!, r) : ''; last = r;
   const out = $('#results'); out.textContent = '';
   if (show.length) { out.append(el('h2', '', good.length ? 'Setups that fit your room and budget' : 'Nothing fits your budget yet. These come closest'), el('p', 'small', 'Cheapest first. Prices were checked on December 23, 2026 and leave out tax, shipping, flooring and wiring. Store links may earn us a commission. A gaming PC is a $1,000 allowance.')); const box = el('div', 'opts'); show.forEach((o) => box.append(option(o, r))); out.append(box); }
   const rest = all.filter((o) => !show.includes(o));
-  if (rest.length) { const d = el('details', 'nofit'), ul = el('ul'); d.append(el('summary', '', `See the ${rest.length} we ruled out, and why`)); rest.forEach((o) => ul.append(el('li', '', `${o.monitor.name}: ${o.fits ? `${usd(o.total)} in total, over your budget.` : o.why.join(' ')}`))); d.append(ul); out.append(d); }
+  if (rest.length) { const d = el('details', 'nofit') as HTMLDetailsElement; d.open = !fit.length; const ul = el('ul'); d.append(el('summary', '', `See the ${rest.length} we ruled out, and why`)); rest.forEach((o) => ul.append(el('li', '', `${o.monitor.name}: ${o.fits ? `${usd(o.total)} in total, over your budget.` : o.why.join(' ')}`))); d.append(ul); out.append(d); }
   try { localStorage.setItem(KEY, JSON.stringify(r)); } catch { /* storage blocked: the planner still works */ }
 }
 // Start from the last plan saved in this browser. Older links with ?c=9&w=12 still work, then the address is cleaned.

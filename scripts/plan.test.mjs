@@ -12,3 +12,13 @@ test('ceiling notes', () => assert.deepEqual([10, 9, 8.5, 7].map(c => ceilingNot
 test('no monitor fits without room to swing', () => { assert.equal(needDepth(byId('square'), 'net'), 13); assert.equal(needDepth(byId('square'), 'screen'), 15); assert.equal(fullDepth(byId('square'), 'screen'), 18); assert.equal(fullDepth(byId('mevo'), 'net'), 17); assert.equal(plan({ ...base, depth: 12, setup: 'net' }).some(x => x.fits), false); });
 test('short space behind the ball gets a warning', () => { assert.match(swingNote({ depth: 16, setup: 'screen' }), /about 5 ft/); assert.equal(swingNote({ depth: 18, setup: 'screen' }), ''); assert.match(swingNote({ depth: 14, setup: 'screen' }), /too little/); });
 test('an 8 ft ceiling rules out the enclosures, not the net', () => { assert.equal(plan({ ...base, ceiling: 8.25 }).some(x => x.fits), false); assert.ok(plan({ ...base, ceiling: 8.25, setup: 'net' }).some(x => x.fits)); assert.equal(plan({ ...base, ceiling: 7.5, setup: 'net' }).some(x => x.fits), false); });
+test('changeNote explains every choice', async () => {
+  const { changeNote } = await import('../src/lib/plan.ts');
+  const r = { ceiling: 9, width: 12, depth: 18, budget: 5000, setup: 'screen', gspro: false, outdoor: false, hasPc: false }, n = (x, b = r) => changeNote(b, { ...b, ...x });
+  assert.match(n({ gspro: true }), /GSPro adds \$1,250 to the Garmin Approach R10 setup: a gaming PC and the GSPro license\. No longer an option: SkyTrak ST MAX\./);
+  assert.match(n({ hasPc: true }), /saves \$1,000 on 1 setup that needs one\. Now within budget: Uneekor EYE MINI LITE\./);
+  assert.match(n({ outdoor: true }), /leaves out Square Golf Home Edition and Uneekor EYE MINI LITE/);
+  assert.match(n({ setup: 'net' }), /With a net, .* less\./);
+  assert.match(n({ hasPc: true }, { ...r, outdoor: true }), /^No price changes/);
+  for (const depth of [8, 13, 15, 18]) for (const budget of [500, 5000, 50000]) for (const setup of ['net', 'screen']) for (const k of ['gspro', 'outdoor', 'hasPc']) for (const on of [true, false]) assert.doesNotMatch(n({ [k]: on }, { ...r, depth, budget, setup, [k]: !on }), /undefined|NaN|\$-|\$0/);
+});

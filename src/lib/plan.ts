@@ -41,3 +41,30 @@ export function ceilingNote(c: number): { level: 'good' | 'warn' | 'bad'; text: 
   if (c >= 8) return { level: 'warn', text: 'Your ceiling is under the usual 9 ft minimum. Test every club slowly. You may be limited to irons and wedges.' };
   return { level: 'bad', text: 'Your ceiling is too low for most full swings. Consider the garage or a net outdoors.' };
 }
+const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+const list = (a: string[]) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1));
+/** One or two plain sentences on what a changed tick box or net/screen choice did to the results. */
+export function changeNote(before: Room, after: Room): string {
+  const A = plan(before), B = plan(after), was = new Map(A.map((o) => [o.monitor.id, o])), out: string[] = [];
+  const name = (o: Option) => o.monitor.name, both = B.filter((o) => o.fits && was.get(o.monitor.id)?.fits), top = both[0];
+  const diff = top ? top.total - was.get(top.monitor.id)!.total : 0;
+  if (before.gspro !== after.gspro && top) {
+    const old = was.get(top.monitor.id)!, extra = (after.gspro ? top.items.filter((i) => !old.items.some((x) => x.id === i.id)) : []).map((i) => (i.id === 'pc' ? 'a gaming PC' : i.id === 'gspro' ? 'the GSPro license' : 'the paid plan'));
+    out.push(after.gspro ? (diff > 0 ? `GSPro adds ${money(diff)} to the ${name(top)} setup${extra.length ? `: ${list(extra)}` : ''}.` : `GSPro adds no cost to the ${name(top)} setup.`) : `Without GSPro, the ${name(top)} setup costs ${money(-diff)} less.`);
+  }
+  if (before.hasPc !== after.hasPc && both.length) {
+    const n = both.filter((o) => o.total !== was.get(o.monitor.id)!.total).length, each = n === 1 ? '1 setup that needs' : `${n} setups that need`;
+    out.push(!n ? 'No price changes. None of the setups that fit needs a PC unless you add GSPro courses.' : after.hasPc ? `Your own PC saves ${money(parts.pc.price)} on ${each} one.` : `Buying a PC adds ${money(parts.pc.price)} to ${each} one.`);
+  }
+  if (before.outdoor !== after.outdoor) {
+    const only = monitors.filter((m) => m.indoorOnly).map((m) => m.name);
+    out.push(after.outdoor ? `This leaves out ${list(only)}, which are for indoor use.` : `${list(only)} are back in the list.`);
+  }
+  if (before.setup !== after.setup && top) out.push(`With a ${after.setup === 'net' ? 'net' : 'screen and projector'}, the ${name(top)} setup costs ${money(Math.abs(diff))} ${diff < 0 ? 'less' : 'more'}.`);
+  const inside = (o?: Option) => !!o?.fits && o.inBudget, gone = B.filter((o) => !o.fits && was.get(o.monitor.id)?.fits), over = both.filter((o) => !o.inBudget && was.get(o.monitor.id)!.inBudget), now = B.filter((o) => inside(o) && was.has(o.monitor.id) && !inside(was.get(o.monitor.id)));
+  if (gone.length) out.push(`No longer an option: ${list(gone.map(name))}.`);
+  if (over.length) out.push(`Now over budget: ${list(over.map(name))}.`);
+  if (now.length) out.push(`Now within budget: ${list(now.map(name))}.`);
+  if (!A.some((o) => o.fits) && !B.some((o) => o.fits)) return 'Your room size is the limit here, so this choice does not add a setup.';
+  return out.join(' ');
+}
