@@ -1,14 +1,13 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles.css';
-import { Image } from 'astro:assets'; import logo from '../assets/logo.webp'; import font from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import { Image } from 'astro:assets'; import logo from '../assets/logo.webp'; import Menu from '../components/Menu.astro'; import font from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import { AMAZON_TAG, CONTACT_EMAIL, GTM_ID } from '../data/config';
 interface Props { title: string; description: string; schema?: object[]; type?: string; image?: string; imageAlt?: string; imageSize?: [number, number]; noindex?: boolean; modified?: string; published?: string }
 const { title, description, schema = [], type = 'website', image = '/og.jpg', imageAlt = 'My Golf Bay home golf simulator planner', imageSize = [1200, 630], noindex = false, modified, published } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const og = new URL(image, Astro.site).href;
 const full = title.includes('My Golf Bay') || title.length > 46 ? title : `${title} | My Golf Bay`;
-const nav = [['/', 'Plan a bay'], ['/launch-monitors/', 'Launch monitors'], ['/guides/', 'Guides']];
 ---
 <!doctype html>
 <html lang="en">
@@ -36,7 +35,7 @@ window.dataLayer=window.dataLayer||[];addEventListener('load',function(){(window
 <header class="top wrap">
   <a class="logo" href="/"><Image src={logo} alt="" width={49} densities={[1, 2, 3]} quality={88} loading="eager" />My Golf Bay</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
-  <nav id="menu" aria-label="Main">{nav.map(([h, t]) => <a href={h} aria-current={Astro.url.pathname === h ? 'page' : undefined}>{t}</a>)}</nav>
+  <Menu />
 </header>
 <main id="main"><slot /></main>
 <footer><div class="wrap">
@@ -50,10 +49,11 @@ window.dataLayer=window.dataLayer||[];addEventListener('load',function(){(window
 </div></footer>
 <script>
 const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!, menu = document.querySelector<HTMLElement>('#menu')!;
-const set = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); menu.classList.toggle('open', open); };
+const set = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); menu.classList.toggle('open', open); if (!open) shut(); };
+const shut = () => menu.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((d) => { d.open = false; });
 btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); btn.focus(); } });
-document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.top')) set(false); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; const d = menu.querySelector('details[open]'); if (d) { shut(); d.querySelector('summary')!.focus(); } else if (menu.classList.contains('open')) { set(false); btn.focus(); } });
+document.addEventListener('click', (e) => { const t = e.target as Element; if (!t.closest('#menu, .menu-btn') || t.closest('#menu a')) set(false); });
 </script>
 </body>
 </html>

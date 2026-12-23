@@ -62,11 +62,10 @@ footer{background:#17302a;color:#d5e0da;margin-top:72px;padding:56px 0 28px;font
 @media(max-width:860px){.scroll{background:linear-gradient(to right,#fff 30%,#fff0) 0 0/40px 100% no-repeat local,linear-gradient(to left,#fff 30%,#fff0) 100% 0/40px 100% no-repeat local,linear-gradient(to left,#17302a38,#17302a00) 100% 0/18px 100% no-repeat scroll}
 .scroll th:first-child,.scroll td:first-child{position:sticky;left:0;background:#fff;z-index:1;padding-right:14px}.scroll td.who{min-width:124px;max-width:140px}td.who>div{flex-direction:column;align-items:flex-start;gap:6px}}
 .menu-btn{display:none}
-@media(max-width:700px){header.top{position:relative;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;padding-block:10px}
+header.top{position:relative}
+@media(max-width:1040px){header.top{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;padding-block:10px}
 .menu-btn{display:grid;gap:5px;align-content:center;justify-items:center;width:48px;height:48px;margin-right:-10px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}.menu-btn i{width:26px;height:3px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}
-.menu-btn[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}.menu-btn[aria-expanded=true] i:nth-child(2){opacity:0}.menu-btn[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-#menu{display:none;position:absolute;z-index:20;top:100%;left:0;right:0;background:#fff;border-block:1px solid var(--line);box-shadow:0 14px 24px #17302a26;padding:6px 20px 12px}#menu.open{display:block}
-#menu a{display:block;padding:14px 0;font-size:18px;font-weight:620;text-decoration:none;border:0;border-bottom:1px solid var(--line);box-shadow:none}#menu a:last-child{border-bottom:0}#menu a[aria-current=page]{color:#176339}}
+.menu-btn[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}.menu-btn[aria-expanded=true] i:nth-child(2){opacity:0}.menu-btn[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}}
 @media(prefers-reduced-motion:reduce){.menu-btn i{transition:none}}
 .refs{border-block:1px solid var(--line);margin:36px 0 0;font-size:15px}.refs summary{padding:14px 0;cursor:pointer;font-weight:650}.refs ul{margin:0 0 16px;padding-left:20px}.refs li{margin:0 0 6px;overflow-wrap:anywhere}
 .bars p{gap:12px}.bars p strong{min-width:0}.bars p b{flex:none;white-space:nowrap;margin-left:auto;text-align:right}
