@@ -15,7 +15,8 @@ const nav = [['/', 'Plan a bay'], ['/launch-monitors/', 'Launch monitors'], ['/g
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-{GTM_ID && <script is:inline define:vars={{ GTM_ID }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',GTM_ID);</script>}
+{GTM_ID && <script is:inline define:vars={{ GTM_ID }}>/* After the page has loaded, so analytics never delays the visitor. */
+window.dataLayer=window.dataLayer||[];addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,1500)})(function(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',GTM_ID);},{timeout:3000})});</script>}
 <title>{full}</title>
 <meta name="description" content={description} />
 {noindex ? <meta name="robots" content="noindex" /> : <><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" /><link rel="canonical" href={url} /><meta property="og:url" content={url} /></>}

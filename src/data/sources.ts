@@ -1,5 +1,7 @@
 // Sources shown in the folded list at the end of each guide.
 export const sources: Record<string, [string, string][]> = {
+ "golf-net-with-mat": [["Spornia: SPG-7", "https://spornia.com/products/spg-7-golf-practice-net"], ["Scheels: Spornia SPG-7", "https://www.scheels.com/p/spornia-spg-7-standard-edition-golf-practice-net/767223-SPG-7"], ["The Net Return: net sizes and prices", "https://thenetreturn.com/products/pro-series-v2-golf-net"], ["The Net Return: net collection", "https://thenetreturn.com/collections/golf-nets"], ["Worldwide Golf Shops: GoSports PRO mat", "https://www.worldwidegolfshops.com/gosports-pro-5-x-4-ft-golf-hitting-mat-10540633/p"]],
+ "golf-simulator-software": [["GSPro: price, courses and PC requirements", "https://gsprogolf.com/"], ["E6 Golf: plans and engine comparison", "https://e6golf.com/"], ["Awesome Golf: pricing", "https://awesome-golf.com/pricing"], ["Awesome Golf: devices and launch monitors", "https://awesome-golf.com/"]],
  "golf-simulator-bay": [
   ["Shop Indoor Golf: SIG10 size and room advice", "https://shopindoorgolf.com/products/sig10-golf-simulator-enclosure"],
   ["Shop Indoor Golf: launch monitor placement and room chart", "https://support.shopindoorgolf.com/en-US/launch-monitor-placement-1148576"],

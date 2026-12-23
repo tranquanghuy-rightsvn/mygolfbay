@@ -1,14 +1,13 @@
 ---
 // Bay seen from above. All positions are in feet, so the drawing is to scale.
-const { width, depth, setup = 'screen', flight = 10, frame, both = false, alt, caption } = Astro.props as { width: number; depth: number; setup?: 'screen' | 'net'; flight?: number; frame: number; both?: boolean; alt: string; caption: string };
+const { width, depth, setup = 'screen', flight = 10, frame, both = false, wing = setup === 'screen' ? 5 : 7, alt, caption } = Astro.props as { width: number; depth: number; setup?: 'screen' | 'net'; flight?: number; frame: number; both?: boolean; wing?: number; alt: string; caption: string };
 const k = 24, L = 66, T = 42, gap = 1, W = L + width * k + 14, H = T + depth * k + 14, x = (f: number) => L + f * k, y = (f: number) => T + f * k, c = width / 2, ball = gap + flight;
-const wing = setup === 'screen' ? 5 : 2;
 ---
 <figure class="scene plan"><svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt} style={`max-width:${Math.round(W * 1.05)}px`}>
 <g font-size="17" font-family="inherit" fill="#e3efe8" text-anchor="middle">
 <rect x={x(0)} y={y(0)} width={width * k} height={depth * k} fill="#24493a" stroke="#fff" stroke-width="3" />
 <path d={`M${x(c - frame / 2)} ${y(gap + wing)}V${y(gap)}H${x(c + frame / 2)}V${y(gap + wing)}`} fill="none" stroke={setup === 'screen' ? '#9bd7ff' : '#fff'} stroke-width="6" stroke-dasharray={setup === 'net' ? '5 5' : undefined} />
-<text x={x(c)} y={y(gap) + 27}>{setup === 'screen' ? 'Screen' : 'Net'}</text>
+<text x={x(c)} y={y(gap) + 24}>{setup === 'screen' ? 'Screen' : 'Net'}</text>
 <path d={`M${x(c)} ${y(gap + 1.7)}V${y(ball - 0.4)}`} stroke="#ff5a36" stroke-width="3" stroke-dasharray="7 6" />
 <text x={x(c) + 10} y={y(gap + flight / 2 + 0.9)} text-anchor="start">{flight} ft</text>
 <rect x={x(c - 2.5)} y={y(ball - 2)} width={5 * k} height={4 * k} fill="#46ad64" opacity=".85" />

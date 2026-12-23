@@ -1,5 +1,5 @@
 ---
-import Base from './Base.astro'; import Photo from '../components/Photo.astro'; import { getImage } from 'astro:assets'; import { abs, org, crumbs } from '../lib/schema'; import { photos, guidePhoto } from '../data/photos'; import { sources } from '../data/sources'; import { CHECKED, CHECKED_ISO, PUBLISHED_ISO } from '../data/config';
+import Base from './Base.astro'; import Photo from '../components/Photo.astro'; import { getImage } from 'astro:assets'; import { abs, org, crumbs } from '../lib/schema'; import { photos, guidePhoto } from '../data/photos'; import { sources } from '../data/sources'; import { related } from '../data/related'; import { guides } from '../data/guides'; import { CHECKED, CHECKED_ISO, PUBLISHED_ISO } from '../data/config';
 interface Props { title: string; h1?: string; description: string }
 const { title, h1 = title, description } = Astro.props;
 // Give every section heading an id and build the side navigation from the same headings.
@@ -9,6 +9,8 @@ const html = (await Astro.slots.render('default')).replace(/<h2([^>]*)>(.*?)<\/h
   const id = plain.toLowerCase().replace(/&[^;]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); toc.push([id, plain]); return `<h2${attrs} id="${id}">${text}</h2>`;
 });
 const short = html.match(/<section class="short".*?<\/section>/s)?.[0] ?? '', body = html.replace(short, '');
+const slug = Astro.url.pathname.split('/').filter(Boolean).pop()!;
+const next = related[slug].map((s) => guides.find((g) => g.slug === s)!);
 const refs = sources[Astro.url.pathname.split('/').filter(Boolean).pop()!] ?? [];
 const url = new URL(Astro.url.pathname, Astro.site).href; const photo = guidePhoto[Astro.url.pathname.split('/').filter(Boolean).pop()!] ?? 'simRoom';
 const ogTop = ['roomMevo', 'outMevo', 'roomMat'];
@@ -24,13 +26,14 @@ const schema = [
 <div class="wrap"><p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Guides</a></p>
 <div class="guide-grid"><article class="guide">
 <h1>{h1}</h1>
-<p class="small">Prices and specs checked {CHECKED}. Some links may earn us a commission.</p>
+<p class="small">By My Golf Bay. Prices and specs checked {CHECKED}. <a href="/about/">How we choose</a>. Some links may earn us a commission.</p>
 <Photo id={photo} eager />
 <Fragment set:html={short} />
 <Fragment set:html={body} />
 <h2>Check your own room</h2>
 <p>Enter your ceiling, width, depth and budget. The planner draws your bay to scale and lists what fits.</p>
 <p><a class="btn" href="/">Plan my bay</a></p>
+<nav class="next" aria-label="Related guides"><h2>Read next</h2><ul>{next.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.title}</a><span>{g.text}</span></li>)}</ul></nav>
 {refs.length > 0 && <details class="refs"><summary>Sources</summary><ul>{refs.map(([t, u]) => <li><a href={u} rel="nofollow noopener" target="_blank">{t}</a></li>)}</ul></details>}
 </article>
 <aside class="toc" aria-label="On this page"><p>On this page</p><ol>{toc.map(([id, t]) => <li><a href={`#${id}`} set:html={t} /></li>)}</ol><a class="btn" href="/">Plan my bay</a></aside></div></div>
