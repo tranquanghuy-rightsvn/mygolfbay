@@ -12,6 +12,7 @@ export const guides = [
   { slug: 'rapsodo-mlm2pro', title: 'Rapsodo MLM2PRO', text: 'What works without a membership, and what does not.' },
   { slug: 'skytrak-golf-simulator', title: 'SkyTrak golf simulator', text: 'ST MAX or ST PRO, membership and packages.' },
   { slug: 'bushnell-launch-pro', title: 'Bushnell Launch Pro', text: 'Which plan you need, and the three-year cost.' },
+  { slug: 'golf-simulator-bay', title: 'Golf simulator bay', text: 'Size, layout and cost, drawn from above and from the side.' },
   { slug: 'golf-simulator-enclosure', title: 'Golf simulator enclosures', text: 'Sizes, kits and the room each one needs.' },
   { slug: 'garmin-r10-vs-rapsodo-mlm2pro', title: 'Garmin R10 vs Rapsodo MLM2PRO', text: 'Two units at similar prices, compared on room and yearly cost.' },
   { slug: 'square-golf-vs-garmin-r10', title: 'Square Golf vs Garmin R10', text: 'Beside the ball or behind it: which suits your room.' },

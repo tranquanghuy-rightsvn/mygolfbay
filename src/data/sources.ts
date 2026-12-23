@@ -1,5 +1,12 @@
 // Sources shown in the folded list at the end of each guide.
 export const sources: Record<string, [string, string][]> = {
+ "golf-simulator-bay": [
+  ["Shop Indoor Golf: SIG10 size and room advice", "https://shopindoorgolf.com/products/sig10-golf-simulator-enclosure"],
+  ["Shop Indoor Golf: launch monitor placement and room chart", "https://support.shopindoorgolf.com/en-US/launch-monitor-placement-1148576"],
+  ["Square Golf: Home Edition", "https://squaregolf.com/pages/launch-monitors-he"],
+  ["ProjectorCentral: Optoma GT2000HDR", "https://www.projectorcentral.com/optoma-gt2000hdr.htm"],
+  ["Scheels: Spornia SPG-7", "https://www.scheels.com/p/spornia-spg-7-standard-edition-golf-practice-net/767223-SPG-7"]
+ ],
  "best-budget-golf-simulator": [
   [
    "Garmin: Approach R10 owner’s manual",
