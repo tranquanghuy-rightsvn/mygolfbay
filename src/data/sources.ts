@@ -225,6 +225,15 @@ export const sources: Record<string, [string, string][]> = {
    "https://shopindoorgolf.com/"
   ]
  ],
+ "is-a-golf-simulator-worth-it": [
+  ["Maple Hill Golf: simulator rates", "https://maplehillgolf.com/pages.php?pageid=13"],
+  ["Ohio University: golf simulators", "https://www.ohio.edu/recreation/golf/golf-simulators"],
+  ["Champions Indoor Golf: pricing and membership", "https://www.championsindoor.com/plans"],
+  ["Ohio Golf Club: bay rentals", "https://www.ohiogolfclubindoor.com/bay-rentals"],
+  ["PARennial Golf: memberships", "https://parennialgolf.com/memberships"],
+  ["Square Golf: Home Edition", "https://squaregolf.com/pages/launch-monitors-he"],
+  ["Garmin: Approach R50", "https://www.garmin.com/en-US/newsroom/?p=5329"]
+ ],
  "golf-simulator-cost": [
   [
    "Shop Indoor Golf: enclosure, mat and package prices",

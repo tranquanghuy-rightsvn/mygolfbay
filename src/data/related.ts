@@ -1,9 +1,9 @@
 // Next guides to read, chosen by hand. Every guide gets links from related guides, money pages get the most.
 export const related: Record<string, string[]> = {
-  'best-golf-simulator-for-home': ['golf-simulator-cost', 'golf-simulator-bay', 'best-golf-launch-monitor', 'golf-simulator-software'],
-  'golf-simulator-cost': ['best-golf-simulator-for-home', 'best-budget-golf-simulator', 'golf-simulator-enclosure', 'golf-simulator-software'],
+  'best-golf-simulator-for-home': ['golf-simulator-cost', 'golf-simulator-bay', 'best-golf-launch-monitor', 'golf-simulator-software', 'is-a-golf-simulator-worth-it'],
+  'golf-simulator-cost': ['best-golf-simulator-for-home', 'best-budget-golf-simulator', 'golf-simulator-enclosure', 'golf-simulator-software', 'is-a-golf-simulator-worth-it'],
   'garage-golf-simulator': ['best-golf-simulator-for-home', 'golf-simulator-bay', 'golf-net-with-mat', 'golf-simulator-low-ceiling'],
-  'best-budget-golf-simulator': ['golf-net-with-mat', 'square-golf-vs-garmin-r10', 'golf-simulator-cost', 'best-golf-hitting-mats'],
+  'best-budget-golf-simulator': ['golf-net-with-mat', 'square-golf-vs-garmin-r10', 'golf-simulator-cost', 'best-golf-hitting-mats', 'is-a-golf-simulator-worth-it'],
   'best-golf-launch-monitor': ['best-golf-simulator-for-home', 'best-portable-golf-launch-monitor', 'square-golf-vs-garmin-r10', 'golf-simulator-software'],
   'best-projector-for-golf-simulator': ['golf-impact-screen', 'golf-simulator-enclosure', 'golf-simulator-bay', 'golf-simulator-cost'],
   'best-golf-hitting-mats': ['golf-net-with-mat', 'best-budget-golf-simulator', 'golf-simulator-bay', 'best-golf-simulator-for-home'],
@@ -13,7 +13,7 @@ export const related: Record<string, string[]> = {
   'rapsodo-mlm2pro': ['garmin-r10-vs-rapsodo-mlm2pro', 'best-portable-golf-launch-monitor', 'golf-simulator-software', 'best-golf-launch-monitor'],
   'skytrak-golf-simulator': ['skytrak-st-max-vs-bushnell-launch-pro', 'best-golf-simulator-for-home', 'golf-simulator-software', 'golf-simulator-cost'],
   'bushnell-launch-pro': ['skytrak-st-max-vs-bushnell-launch-pro', 'golf-simulator-software', 'best-golf-launch-monitor', 'golf-simulator-cost'],
-  'golf-simulator-bay': ['golf-simulator-enclosure', 'garage-golf-simulator', 'best-golf-simulator-for-home', 'golf-simulator-cost'],
+  'golf-simulator-bay': ['golf-simulator-enclosure', 'garage-golf-simulator', 'best-golf-simulator-for-home', 'golf-simulator-cost', 'is-a-golf-simulator-worth-it'],
   'golf-simulator-enclosure': ['golf-impact-screen', 'golf-simulator-bay', 'best-projector-for-golf-simulator', 'best-golf-simulator-for-home'],
   'golf-net-with-mat': ['best-golf-hitting-mats', 'best-budget-golf-simulator', 'garage-golf-simulator', 'best-portable-golf-launch-monitor'],
   'golf-simulator-software': ['best-golf-launch-monitor', 'golf-simulator-cost', 'best-golf-simulator-for-home', 'square-golf-vs-garmin-r10'],
@@ -21,4 +21,5 @@ export const related: Record<string, string[]> = {
   'square-golf-vs-garmin-r10': ['garmin-r10-golf-simulator', 'best-budget-golf-simulator', 'best-golf-simulator-for-home', 'garage-golf-simulator'],
   'skytrak-st-max-vs-bushnell-launch-pro': ['skytrak-golf-simulator', 'bushnell-launch-pro', 'best-golf-simulator-for-home', 'golf-simulator-software'],
   'golf-simulator-low-ceiling': ['garage-golf-simulator', 'golf-simulator-bay', 'best-golf-simulator-for-home', 'golf-net-with-mat'],
+  'is-a-golf-simulator-worth-it': ['golf-simulator-cost', 'best-budget-golf-simulator', 'golf-net-with-mat', 'golf-simulator-software'],
 };

@@ -1,6 +1,7 @@
 export const guides = [
   { slug: 'best-golf-simulator-for-home', title: 'Best golf simulator for home', text: 'Nine launch monitors sorted by the room you have.' },
   { slug: 'golf-simulator-cost', title: 'How much does a home golf simulator cost?', text: 'Three complete builds, priced part by part.' },
+  { slug: 'is-a-golf-simulator-worth-it', title: 'Is a home golf simulator worth it?', text: 'Home setup, rented bay or club membership: when each one costs less.' },
   { slug: 'garage-golf-simulator', title: 'Garage golf simulator', text: 'Depth, door tracks, and which units fit one or two bays.' },
   { slug: 'best-budget-golf-simulator', title: 'Best budget golf simulator', text: 'What you can build for under $1,500 and under $4,000.' },
   { slug: 'best-golf-launch-monitor', title: 'Best golf launch monitor', text: 'Radar or camera, and what each one really needs.' },

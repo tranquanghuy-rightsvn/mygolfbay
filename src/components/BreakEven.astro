@@ -1,0 +1,39 @@
+---
+// Break-even against renting a bay. Counts only hours the reader already pays for. The same sums run here and in the script.
+import { plan } from '../lib/plan';
+const total = (id: string, setup: 'net' | 'screen') => plan({ ceiling: 9, width: 12, depth: 18, budget: 1e6, setup, gspro: false, hasPc: false, outdoor: false }).find((o) => o.monitor.id === id)!.total;
+const cost = total('square', 'screen');
+---
+<form class="be" id="be" autocomplete="off">
+<div class="be-in">
+<label for="be-rate">Bay price per hour ($)<input id="be-rate" type="number" inputmode="decimal" min="1" max="300" step="1" value="40" /></label>
+<label for="be-split">Golfers splitting it<input id="be-split" type="number" inputmode="numeric" min="1" max="8" step="1" value="1" /></label>
+<label for="be-hours">Bay hours you book a month<input id="be-hours" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="2" /></label>
+<label for="be-months">Months a year you book<input id="be-months" type="number" inputmode="numeric" min="0" max="12" step="1" value="5" /></label>
+<label for="be-cost">Home setup cost ($)<input id="be-cost" type="number" inputmode="numeric" min="0" max="100000" step="1" value={cost} /></label>
+<label for="be-fee">Yearly software fees ($)<input id="be-fee" type="number" inputmode="decimal" min="0" max="5000" step="1" value="0" /></label>
+</div>
+<output id="be-out" for="be-rate be-split be-hours be-months be-cost be-fee">You spend about $400 a year on bays. A {'$' + cost.toLocaleString('en-US')} setup takes about {(cost / 400).toFixed(1)} years to pay for itself.</output>
+</form>
+<style>
+.be{background:var(--wash);border-radius:4px;padding:22px 26px;margin:20px 0 30px}
+.be-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;align-items:end}
+.be label{font-size:15px;line-height:1.35;font-weight:600}
+.be input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;font:inherit;font-size:17px;border:1px solid #87958d;border-radius:4px;background:#fff;color:var(--ink)}
+.be output{display:block;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:18px;line-height:1.5;font-weight:600}
+@media(max-width:680px){.be{padding:20px}.be-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<script>
+const f = document.querySelector<HTMLFormElement>('#be')!, out = document.querySelector<HTMLOutputElement>('#be-out')!;
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+const val = (id: string) => { const i = document.querySelector<HTMLInputElement>('#be-' + id)!, v = parseFloat(i.value); return Math.min(+i.max, Math.max(+i.min, Number.isFinite(v) ? v : 0)); };
+function update() {
+  const spend = (val('rate') / val('split')) * val('hours') * val('months'), fee = val('fee'), cost = val('cost'), save = spend - fee;
+  if (!spend) { out.textContent = 'You spend nothing on bays now, so a home setup cannot save you money. Judge it as a purchase, not a saving.'; return; }
+  const first = `You spend about ${usd(spend)} a year on bays${fee ? `, and software would cost ${usd(fee)} a year` : ''}. `;
+  if (save <= 0) { out.textContent = first + 'The setup never pays for itself on these numbers.'; return; }
+  const years = cost / save;
+  out.textContent = first + (years > 20 ? `A ${usd(cost)} setup takes more than 20 years to pay for itself.` : `A ${usd(cost)} setup takes about ${years.toFixed(1)} years to pay for itself.`);
+}
+f.addEventListener('input', update); f.addEventListener('submit', (e) => e.preventDefault()); update();
+</script>

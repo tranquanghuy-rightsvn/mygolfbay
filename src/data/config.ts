@@ -5,3 +5,7 @@ export const CONTACT_EMAIL = 'hello@mygolfbay.com'; // Empty hides every contact
 export const PUBLISHED_ISO = '2026-12-23'; // set to the real launch day before the first deploy
 export const CHECKED = 'December 23, 2026';
 export const CHECKED_ISO = '2026-12-23';
+// Guides added or rechecked after the date above: page date shown to readers and sent to search engines.
+export const GUIDE_DATES: Record<string, { published: string; checked: string; label: string }> = {
+  'is-a-golf-simulator-worth-it': { published: '2026-12-24', checked: '2026-12-24', label: 'December 24, 2026' },
+};

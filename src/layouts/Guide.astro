@@ -1,5 +1,5 @@
 ---
-import Base from './Base.astro'; import Photo from '../components/Photo.astro'; import { getImage } from 'astro:assets'; import { abs, org, crumbs } from '../lib/schema'; import { photos, guidePhoto } from '../data/photos'; import { sources } from '../data/sources'; import { related } from '../data/related'; import { guides } from '../data/guides'; import { CHECKED, CHECKED_ISO, PUBLISHED_ISO } from '../data/config';
+import Base from './Base.astro'; import Photo from '../components/Photo.astro'; import { getImage } from 'astro:assets'; import { abs, org, crumbs } from '../lib/schema'; import { photos, guidePhoto } from '../data/photos'; import { sources } from '../data/sources'; import { related } from '../data/related'; import { guides } from '../data/guides'; import { CHECKED as SITE_CHECKED, CHECKED_ISO as SITE_CHECKED_ISO, PUBLISHED_ISO as SITE_PUBLISHED_ISO, GUIDE_DATES } from '../data/config';
 interface Props { title: string; h1?: string; description: string }
 const { title, h1 = title, description } = Astro.props;
 // Give every section heading an id and build the side navigation from the same headings.
@@ -10,6 +10,7 @@ const html = (await Astro.slots.render('default')).replace(/<h2([^>]*)>(.*?)<\/h
 });
 const short = html.match(/<section class="short".*?<\/section>/s)?.[0] ?? '', body = html.replace(short, '');
 const slug = Astro.url.pathname.split('/').filter(Boolean).pop()!;
+const own = GUIDE_DATES[slug], CHECKED = own?.label ?? SITE_CHECKED, CHECKED_ISO = own?.checked ?? SITE_CHECKED_ISO, PUBLISHED_ISO = own?.published ?? SITE_PUBLISHED_ISO;
 const next = related[slug].map((s) => guides.find((g) => g.slug === s)!);
 const refs = sources[Astro.url.pathname.split('/').filter(Boolean).pop()!] ?? [];
 const url = new URL(Astro.url.pathname, Astro.site).href; const photo = guidePhoto[Astro.url.pathname.split('/').filter(Boolean).pop()!] ?? 'simRoom';

@@ -1,0 +1,36 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Bars from '../../components/Bars.astro';
+import BreakEven from '../../components/BreakEven.astro';
+---
+<Guide title="Is a golf simulator worth it? Home vs renting a bay" h1="Is a home golf simulator worth it?" description="When a home golf simulator beats renting a bay or joining a club, with break-even hours for three builds and a calculator for your own numbers.">
+<section class="short"><h2>Short answer</h2><p>To save money, usually only if you already pay for a lot of <strong>solo</strong> bay time. At $40 an hour, a $1,169 net setup pays for itself after 30 paid hours, and a $3,538 screen setup after 89. If you split a bay with friends or book a few times each winter, renting is likely to stay cheaper. You may still want one for the extra practice, but that is a purchase, not a saving.</p></section>
+<h2>A common mistake in break-even math</h2>
+<p>A common sum divides the price of a simulator by the hourly price of a bay. It then counts every hour you swing at home as money saved. That is wrong in two ways.</p>
+<ul class="tiles"><li><strong>You may not pay the full bay price</strong> Many venues charge for the bay, not the person. Four golfers sharing a $65 hour pay $16.25 each.</li><li><strong>Extra hours save nothing</strong> If you book 10 hours a year now and swing 100 hours at home, you have saved the price of 10 hours, not 100.</li></ul>
+<p>So count only the hours you already pay for, at the price you really pay.</p>
+<h2>Work out your own number</h2>
+<BreakEven />
+<p class="small">The setup cost starts at our example screen build. The result leaves out tax, shipping, room work, electricity, repairs and resale value.</p>
+<h2>Break-even hours for three home setups</h2>
+<div class="scroll"><table><thead><tr><th>Your share of an hour</th><th>Net setup, $1,169</th><th>Screen setup, $3,538</th><th>Garmin R50 screen setup, $8,339</th></tr></thead><tbody><tr><td>$65, alone at peak time</td><td>18 hours</td><td>55 hours</td><td>129 hours</td></tr><tr><td>$40, alone</td><td>30 hours</td><td>89 hours</td><td>209 hours</td></tr><tr><td>$20, two golfers sharing $40</td><td>59 hours</td><td>177 hours</td><td>417 hours</td></tr><tr><td>$16.25, four golfers sharing $65</td><td>72 hours</td><td>218 hours</td><td>514 hours</td></tr></tbody></table></div>
+<p>The first two setups use the Square Golf Home Edition, which has no subscription. It needs its own marked balls, and course play uses credits. The unit comes with 1,000, and we have not counted any you buy later. The R50 figure includes five years of Garmin’s $99.99 membership for virtual courses. You can see <a href="/guides/golf-simulator-cost/">what each part of these builds costs</a>.</p>
+<h2>What bays charge now</h2>
+<p>These are four venues, not a national average. Use the price at the place you would really go.</p>
+<div class="scroll"><table><thead><tr><th>Venue</th><th>Price per hour</th><th>Who pays</th></tr></thead><tbody><tr><td>Maple Hill Golf, Michigan</td><td>$25 on weekdays before 4 PM, $40 on evenings and weekends</td><td>Per bay</td></tr><tr><td>Ohio University, Ohio</td><td>$40 for the public</td><td>Per bay, up to 4 golfers</td></tr><tr><td>Champions Indoor Golf, Massachusetts</td><td>$45 off-peak, $65 peak</td><td>Per bay, up to 4 golfers</td></tr><tr><td>Ohio Golf Club, Ohio</td><td>$22 off-peak, $33 peak for one golfer</td><td>Per golfer, and less each in a group</td></tr></tbody></table></div>
+<h2>A winter golfer: 10 paid hours a year</h2>
+<p>Say you book two hours a month from November to March, alone, at $40. That is $400 a year. The screen setup would take almost nine years to pay for itself. The net setup would take about three.</p>
+<p>Now say you use the screen setup 100 hours a year for five years. It looks like about $7 an hour, which sounds like a bargain. But you only avoided $2,000 of bay fees. The other $1,538 bought you 450 extra hours, at about $3.40 each.</p>
+<Bars items={[{ name: 'Bay fees avoided in five years', value: 2000, note: '50 hours you would have paid for at $40' }, { name: 'What the extra practice cost you', value: 1538, note: '450 more hours, about $3.40 each' }]} />
+<p>That may be a great deal. It just depends on whether you will do those 450 hours. Ask that before you ask about break-even.</p>
+<h2>The rival people forget: a winter membership</h2>
+<p>If you practice often, compare a home setup with a club membership, not with the hourly price. PARennial Golf in Chicago lists a no-commitment plan at $249.99 a month before tax. Five winter months cost about $1,250.</p>
+<ul class="tiles"><li><strong>Net setup</strong> Costs a little less than one winter of membership.</li><li><strong>Screen setup</strong> Costs almost three winters.</li><li><strong>Garmin R50 setup</strong> Costs more than six winters.</li></ul>
+<p>Read the limits first. That plan starts with 12 bookable hours a month, plus walk-ins. Champions Indoor Golf charges $299 a month, and its unlimited play covers weekdays from 10 AM to 3 PM only.</p>
+<h2>Who should not buy one</h2>
+<ul class="tiles"><li><strong>You mostly go for the company</strong> Split four ways, a bay is cheap. At home, the host pays for everything.</li><li><strong>You book under 10 hours a year</strong> Keep renting, or start with a net.</li><li><strong>You want tour-level data</strong> Many venues use TrackMan units. A $699 monitor at home is not the same product.</li><li><strong>Your room is too small</strong> Check <a href="/guides/golf-simulator-low-ceiling/">which clubs you can swing under a low ceiling</a> before you spend anything.</li></ul>
+<h2>When it is worth it</h2>
+<ul class="tiles"><li><strong>You book alone, most weeks</strong> One $40 hour a week is $2,080 a year. The screen setup pays for itself in under two years.</li><li><strong>You will use short sessions</strong> Twenty minutes after work is easy at home, and hard to justify when it starts with a drive.</li><li><strong>Several people at home will play</strong> Each extra golfer adds almost nothing to the cost.</li></ul>
+<h2>Test it for one winter first</h2>
+<ol class="steps"><li><strong>Book a bay as you normally would.</strong> Write down the hours and what you paid yourself.</li><li><strong>Put that number in the calculator.</strong> Use real hours, not the ones you hope for.</li><li><strong>If it is close, start with a net.</strong> Check <a href="/guides/golf-net-with-mat/">how much space a net and mat need</a>. The launch monitor and mat can stay if you add a screen later.</li><li><strong>Add the yearly fees.</strong> Some launch monitors need a paid plan for courses. See <a href="/guides/golf-simulator-software/">which programs charge every year</a>.</li></ol>
+</Guide>

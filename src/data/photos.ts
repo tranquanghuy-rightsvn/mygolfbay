@@ -36,5 +36,5 @@ export const guidePhoto: Record<string, PhotoId> = {
   'best-golf-simulator-for-home': 'roomUneekor', 'golf-simulator-cost': 'roomR50', 'garage-golf-simulator': 'roomGarage', 'best-budget-golf-simulator': 'roomSquare',
   'best-golf-launch-monitor': 'roomMevo', 'best-projector-for-golf-simulator': 'roomProjector', 'best-golf-hitting-mats': 'roomMat', 'golf-impact-screen': 'roomEnc10',
   'garmin-r10-vs-rapsodo-mlm2pro': 'charleston', 'best-portable-golf-launch-monitor': 'outMevo', 'garmin-r10-golf-simulator': 'heroR10', 'rapsodo-mlm2pro': 'heroMlm2pro', 'bushnell-launch-pro': 'heroLaunchpro', 'skytrak-golf-simulator': 'roomGarageB', 'golf-simulator-enclosure': 'roomEnc8b', 'golf-simulator-bay': 'simRoom', 'golf-net-with-mat': 'mat', 'golf-simulator-software': 'roomUneekor',
-  'golf-simulator-low-ceiling': 'roomEnc8', 'square-golf-vs-garmin-r10': 'roomR10', 'skytrak-st-max-vs-bushnell-launch-pro': 'roomStmax',
+  'is-a-golf-simulator-worth-it': 'simRoom', 'golf-simulator-low-ceiling': 'roomEnc8', 'square-golf-vs-garmin-r10': 'roomR10', 'skytrak-st-max-vs-bushnell-launch-pro': 'roomStmax',
 };
