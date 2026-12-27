@@ -225,6 +225,16 @@ export const sources: Record<string, [string, string][]> = {
    "https://shopindoorgolf.com/"
   ]
  ],
+ "phigolf-2-vs-optishot-2": [
+  ["Phigolf: Phigolf 2 Flex price", "https://phigolf.com/"],
+  ["Phigolf: questions and answers", "https://phigolf.com/pages/faq"],
+  ["App Store: PhiGolf", "https://apps.apple.com/us/app/phigolf/id1265704186"],
+  ["Golf Insider UK: PhiGolf 2 against TrackMan", "https://golfinsideruk.com/phigolf-review/"],
+  ["Practical Golf: OptiShot 2 review", "https://practical-golf.com/optishot-2-review"],
+  ["Golf Sim Compare: OptiShot support status", "https://www.golfsimcompare.com/guides/optishot-golf-simulator/"],
+  ["Smash Factor: OptiShot 2 end of life", "https://smashfactorlab.com/optishot-2-golf-simulator/"],
+  ["Garmin: Approach R10", "https://www.garmin.com/en-US/p/695391"]
+ ],
  "is-a-golf-simulator-worth-it": [
   ["Maple Hill Golf: simulator rates", "https://maplehillgolf.com/pages.php?pageid=13"],
   ["Ohio University: golf simulators", "https://www.ohio.edu/recreation/golf/golf-simulators"],
