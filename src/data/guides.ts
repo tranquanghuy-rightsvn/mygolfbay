@@ -19,6 +19,7 @@ export const guides = [
   { slug: 'golf-simulator-enclosure', title: 'Golf simulator enclosures', text: 'Sizes, kits and the room each one needs.' },
   { slug: 'garmin-r10-vs-rapsodo-mlm2pro', title: 'Garmin R10 vs Rapsodo MLM2PRO', text: 'Two units at similar prices, compared on room and yearly cost.' },
   { slug: 'square-golf-vs-garmin-r10', title: 'Square Golf vs Garmin R10', text: 'Beside the ball or behind it: which suits your room.' },
+  { slug: 'square-omni-vs-home-edition', title: 'Square Omni vs Home Edition', text: 'What the extra $900 buys, and a two-unit option that costs less.' },
   { slug: 'phigolf-2-vs-optishot-2', title: 'Phigolf 2 vs OptiShot 2', text: 'One is end of life, the other is a game. What neither can measure.' },
   { slug: 'skytrak-st-max-vs-bushnell-launch-pro', title: 'SkyTrak ST MAX vs Bushnell Launch Pro', text: 'Sale prices, yearly plans and what each one unlocks.' },
   { slug: 'golf-simulator-low-ceiling', title: 'Golf simulator with a low ceiling', text: 'What changes in a basement under 9 ft.' },

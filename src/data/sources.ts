@@ -225,6 +225,15 @@ export const sources: Record<string, [string, string][]> = {
    "https://shopindoorgolf.com/"
   ]
  ],
+ "square-omni-vs-home-edition": [
+  ["Square Golf: prices", "https://squaregolf.com/"],
+  ["Square Golf: Omni Edition", "https://squaregolf.com/pages/launch-monitors-oe"],
+  ["Square Golf: Home Edition", "https://squaregolf.com/pages/launch-monitors-he"],
+  ["Square Golf: FAQ", "https://squaregolf.com/pages/faq-gq"],
+  ["Golf Monthly: Square Golf Omni review", "https://www.golfmonthly.com/reviews/golf-tech-and-training-aids/square-golf-omni-launch-monitor-review"],
+  ["National Club Golfer: Square Golf Omni review", "https://www.nationalclubgolfer.com/us/reviews/launch-monitors/square-golf-omni-launch-monitor-review/"],
+  ["Garmin: Approach R10", "https://www.garmin.com/en-US/p/695391"]
+ ],
  "phigolf-2-vs-optishot-2": [
   ["Phigolf: Phigolf 2 Flex price", "https://phigolf.com/"],
   ["Phigolf: questions and answers", "https://phigolf.com/pages/faq"],
