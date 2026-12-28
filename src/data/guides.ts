@@ -7,6 +7,7 @@ export const guides = [
   { slug: 'best-golf-launch-monitor', title: 'Best golf launch monitor', text: 'Radar or camera, and what each one really needs.' },
   { slug: 'best-projector-for-golf-simulator', title: 'Best projector for a golf simulator', text: 'Throw ratio worked out for a real screen.' },
   { slug: 'best-golf-hitting-mats', title: 'Best golf hitting mats', text: 'From basic turf to real-tee strips.' },
+  { slug: 'golf-simulator-tees', title: 'Golf simulator tees', text: 'Height for each club, and how mat thickness changes it.' },
   { slug: 'golf-net-with-mat', title: 'Golf net with mat', text: 'Nets compared by size, weight and price, with the space you need.' },
   { slug: 'golf-simulator-software', title: 'Golf simulator software', text: 'GSPro, E6 and Awesome Golf by price, courses and device.' },
   { slug: 'golf-impact-screen', title: 'Golf impact screen guide', text: 'Materials, bounce-back and the gap behind it.' },

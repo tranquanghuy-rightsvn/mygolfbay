@@ -10,4 +10,5 @@ export const GUIDE_DATES: Record<string, { published: string; checked: string; l
   'is-a-golf-simulator-worth-it': { published: '2026-12-24', checked: '2026-12-24', label: 'December 24, 2026' },
   'square-omni-vs-home-edition': { published: '2026-12-25', checked: '2026-12-25', label: 'December 25, 2026' },
   'phigolf-2-vs-optishot-2': { published: '2026-12-27', checked: '2026-12-27', label: 'December 27, 2026' },
+  'golf-simulator-tees': { published: '2026-12-28', checked: '2026-12-28', label: 'December 28, 2026' },
 };

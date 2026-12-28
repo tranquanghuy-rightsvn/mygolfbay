@@ -1,0 +1,30 @@
+---
+// Tee length = height above the mat + mat thickness. Target height puts half the ball above the crown. The same sums run here and in the script.
+const R = 0.84, head = 2.4, mat = 1.2, tee = 2.25;
+---
+<form class="th" id="th" autocomplete="off">
+<div class="th-in">
+<label for="th-head">Driver head height (in)<input id="th-head" type="number" inputmode="decimal" min="1.5" max="2.8" step="any" value={head} /></label>
+<label for="th-mat">Full mat thickness (in)<input id="th-mat" type="number" inputmode="decimal" min="0" max="4" step="any" value={mat} /></label>
+<label for="th-tee">Length of your tee (in)<input id="th-tee" type="number" inputmode="decimal" min="0.25" max="4" step="any" value={tee} /></label>
+</div>
+<output id="th-out" for="th-head th-mat th-tee">{`Half-ball height for your driver: ${(head - R).toFixed(1)} in above the mat. That takes a tee about ${(head - R + mat).toFixed(1)} in long. Your tee stands ${(tee - mat).toFixed(1)} in above the mat, which is ${(head - R - tee + mat).toFixed(1)} in lower.`}</output>
+</form>
+<style>
+.th{background:var(--wash);border-radius:4px;padding:22px 26px;margin:20px 0 30px}
+.th-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 20px;align-items:end}
+.th label{font-size:15px;line-height:1.35;font-weight:600}
+.th input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;font:inherit;font-size:17px;border:1px solid #87958d;border-radius:4px;background:#fff;color:var(--ink)}
+.th output{display:block;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:18px;line-height:1.5;font-weight:600}
+@media(max-width:680px){.th{padding:20px}.th-in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>
+const f = document.querySelector<HTMLFormElement>('#th')!, out = document.querySelector<HTMLOutputElement>('#th-out')!;
+const val = (id: string) => { const i = document.querySelector<HTMLInputElement>('#th-' + id)!, v = parseFloat(i.value); return Math.min(+i.max, Math.max(+i.min, Number.isFinite(v) ? v : 0)); };
+function update() {
+  const want = val('head') - 0.84, mat = val('mat'), up = val('tee') - mat, gap = up - want;
+  const first = `Half-ball height for your driver: ${want.toFixed(1)} in above the mat. That takes a tee about ${(want + mat).toFixed(1)} in long. `;
+  out.textContent = first + (up <= 0 ? 'Your tee does not reach the top of the mat.' : `Your tee stands ${up.toFixed(1)} in above the mat, ` + (Math.abs(gap) < 0.15 ? 'which is a close match.' : `which is ${Math.abs(gap).toFixed(1)} in ${gap > 0 ? 'higher' : 'lower'}.`));
+}
+f.addEventListener('input', update); f.addEventListener('submit', (e) => e.preventDefault()); update();
+</script>

@@ -234,6 +234,18 @@ export const sources: Record<string, [string, string][]> = {
   ["National Club Golfer: Square Golf Omni review", "https://www.nationalclubgolfer.com/us/reviews/launch-monitors/square-golf-omni-launch-monitor-review/"],
   ["Garmin: Approach R10", "https://www.garmin.com/en-US/p/695391"]
  ],
+ "golf-simulator-tees": [
+  ["The R&A: Effects of tee height on drive distance (Cal Poly report)", "https://assets.randa.org/c42c7bf4-dca7-00ea-4f2e-373223f80f76/7b46845a-3e14-409a-a7d5-088f2a4fbb1d/R22-08%20Effects%20of%20Tee%20Height%20on%20Drive%20Distance.pdf"],
+  ["The R&A: Equipment Rules, conformance of clubs", "https://www.randa.org/roe/the-rules-of-equipment/part-2-conformance-of-clubs"],
+  ["GOLF.com: tee height for every club", "https://golf.com/instruction/proper-tee-height-every-club-golf-bag/"],
+  ["GOLF.com: how high to tee it for distance", "https://golf.com/instruction/driving/how-high-tee-ball-maximum-distance/"],
+  ["GoSports: PRO mat, 15 mm foam", "https://www.playgosports.com/products/gosports-golf-hitting-mat-pro-5-x-4-ft-15-mm-02"],
+  ["GoSports: PRO mat, 5 mm foam", "https://www.playgosports.com/products/gosports-golf-hitting-mat-pro-5-x-4-ft-5-mm-02"],
+  ["Worldwide Golf Shops: GoSports PRO mat", "https://www.worldwidegolfshops.com/gosports-pro-5-x-4-ft-golf-hitting-mat-10540633/p"],
+  ["Rain or Shine Golf: BirTees", "https://rainorshinegolf.com/products/birtees"],
+  ["Square Golf: Omni user manual", "https://cdn.shopify.com/s/files/1/0712/1436/6933/files/UserManual_SquareGolfOMNI_V100_ENG_260510.pdf?v=1784528440"],
+  ["Golf Simulator Forum: driver setup on SkyTrak", "https://golfsimulatorforum.com/forum/skytrak/36599-driver-setup-on-skytrak"]
+ ],
  "phigolf-2-vs-optishot-2": [
   ["Phigolf: Phigolf 2 Flex price", "https://phigolf.com/"],
   ["Phigolf: questions and answers", "https://phigolf.com/pages/faq"],
