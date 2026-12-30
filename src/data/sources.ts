@@ -234,6 +234,20 @@ export const sources: Record<string, [string, string][]> = {
   ["National Club Golfer: Square Golf Omni review", "https://www.nationalclubgolfer.com/us/reviews/launch-monitors/square-golf-omni-launch-monitor-review/"],
   ["Garmin: Approach R10", "https://www.garmin.com/en-US/p/695391"]
  ],
+ "retractable-golf-simulator-screen": [
+  ["SportScreen: Vanish LITE", "https://thesportscreen.com/products/vanish-lite"],
+  ["SportScreen: Vanish Series", "https://thesportscreen.com/products/vanish-series-retractable-golf-enclosure"],
+  ["Rain or Shine Golf: Vanish LITE specs", "https://rainorshinegolf.com/products/homecourse-pro-retractable-golf-simulator-screen-enclosure"],
+  ["HomeCourse Golf: ProScreen 180", "https://homecoursegolf.com/"],
+  ["Golf Huts: ProScreen 180 price", "https://golfhuts.com/products/homecourse-proscreen-180"],
+  ["Top Shelf Golf: ProScreen 180 details and buyer reviews", "https://topshelfgolf.com/products/homecourse-pro-retractable-golf-simulator-impact-screen"],
+  ["Indoor Golf Outlet: G-TRAK", "https://indoorgolfoutlet.com/products/g-trak-retractable-impact-screen"],
+  ["Gungho Golf: retractable screen", "https://gunghogolf.com/products/retractable-golf-impact-screen"],
+  ["PlayBetter: retractable enclosures", "https://www.playbetter.com/blogs/golf-simulator-space/retractable-golf-impact-screen-and-simulator-enclosure"],
+  ["Golf Simulator Forum: living with a retractable setup", "https://golfsimulatorforum.com/forum/golf-simulator-forum/simulator-builds/402020-experience-with-a-retractable-simulator"],
+  ["Golf Simulator Forum: sharing the garage with a car", "https://golfsimulatorforum.com/forum/golf-simulator-forum/simulator-builds/378637-garage-simulator-but-still-want-to-use-the-garage"],
+  ["Golf Simulator Forum: driving onto the mat", "https://golfsimulatorforum.com/forum/golf-simulator-forum/simulator-builds/344988-drive-car-onto-hitting-mat-area"]
+ ],
  "golf-simulator-tees": [
   ["The R&A: Effects of tee height on drive distance (Cal Poly report)", "https://assets.randa.org/c42c7bf4-dca7-00ea-4f2e-373223f80f76/7b46845a-3e14-409a-a7d5-088f2a4fbb1d/R22-08%20Effects%20of%20Tee%20Height%20on%20Drive%20Distance.pdf"],
   ["The R&A: Equipment Rules, conformance of clubs", "https://www.randa.org/roe/the-rules-of-equipment/part-2-conformance-of-clubs"],

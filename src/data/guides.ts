@@ -18,6 +18,7 @@ export const guides = [
   { slug: 'bushnell-launch-pro', title: 'Bushnell Launch Pro', text: 'Which plan you need, and the three-year cost.' },
   { slug: 'golf-simulator-bay', title: 'Golf simulator bay', text: 'Size, layout and cost, drawn from above and from the side.' },
   { slug: 'golf-simulator-enclosure', title: 'Golf simulator enclosures', text: 'Sizes, kits and the room each one needs.' },
+  { slug: 'retractable-golf-simulator-screen', title: 'Retractable golf simulator screens', text: 'What rolls up, what stays on the floor, and when a net is enough.' },
   { slug: 'garmin-r10-vs-rapsodo-mlm2pro', title: 'Garmin R10 vs Rapsodo MLM2PRO', text: 'Two units at similar prices, compared on room and yearly cost.' },
   { slug: 'square-golf-vs-garmin-r10', title: 'Square Golf vs Garmin R10', text: 'Beside the ball or behind it: which suits your room.' },
   { slug: 'square-omni-vs-home-edition', title: 'Square Omni vs Home Edition', text: 'What the extra $900 buys, and a two-unit option that costs less.' },
