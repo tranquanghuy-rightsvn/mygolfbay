@@ -12,4 +12,5 @@ export const GUIDE_DATES: Record<string, { published: string; checked: string; l
   'phigolf-2-vs-optishot-2': { published: '2026-12-27', checked: '2026-12-27', label: 'December 27, 2026' },
   'golf-simulator-tees': { published: '2026-12-28', checked: '2026-12-28', label: 'December 28, 2026' },
   'retractable-golf-simulator-screen': { published: '2026-12-30', checked: '2026-12-30', label: 'December 30, 2026' },
+  'uneekor-eye-mini': { published: '2026-12-31', checked: '2026-12-31', label: 'December 31, 2026' },
 };

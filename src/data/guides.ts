@@ -16,6 +16,7 @@ export const guides = [
   { slug: 'rapsodo-mlm2pro', title: 'Rapsodo MLM2PRO', text: 'What works without a membership, and what does not.' },
   { slug: 'skytrak-golf-simulator', title: 'SkyTrak golf simulator', text: 'ST MAX or ST PRO, membership and packages.' },
   { slug: 'bushnell-launch-pro', title: 'Bushnell Launch Pro', text: 'Which plan you need, and the three-year cost.' },
+  { slug: 'uneekor-eye-mini', title: 'Uneekor EYE MINI vs LITE vs CORE', text: 'What each price cut removes, and the three-year cost with GSPro.' },
   { slug: 'golf-simulator-bay', title: 'Golf simulator bay', text: 'Size, layout and cost, drawn from above and from the side.' },
   { slug: 'golf-simulator-enclosure', title: 'Golf simulator enclosures', text: 'Sizes, kits and the room each one needs.' },
   { slug: 'retractable-golf-simulator-screen', title: 'Retractable golf simulator screens', text: 'What rolls up, what stays on the floor, and when a net is enough.' },

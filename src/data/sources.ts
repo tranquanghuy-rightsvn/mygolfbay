@@ -234,6 +234,21 @@ export const sources: Record<string, [string, string][]> = {
   ["National Club Golfer: Square Golf Omni review", "https://www.nationalclubgolfer.com/us/reviews/launch-monitors/square-golf-omni-launch-monitor-review/"],
   ["Garmin: Approach R10", "https://www.garmin.com/en-US/p/695391"]
  ],
+ "uneekor-eye-mini": [
+  ["Uneekor: EYE MINI", "https://uneekor.com/en-us/products/eye-mini-standalone"],
+  ["Uneekor: EYE MINI LITE", "https://uneekor.com/en-us/products/eye-mini-lite-standalone"],
+  ["Uneekor: EYE MINI CORE", "https://uneekor.com/en-us/products/eye-mini-core-standalone"],
+  ["Uneekor: unlocking club data on the CORE", "https://uneekor.com/en-us/help-center/general-product-information/how-do-i-unlock-club-data-or-the-impact-replay-for-my-eye-mini-core"],
+  ["Uneekor: EYE MINI technical specifications", "https://support.uneekor.com/knowledge/what-are-the-technical-specifications-for-uneekor-eye-mini"],
+  ["Uneekor: software, plans and PC requirements", "https://uneekor.com/en-us/discover/software-and-memberships"],
+  ["Uneekor: GSPro and Plus plans", "https://uneekor.com/en-us/discover/software-and-memberships/gspro"],
+  ["Uneekor: return policy", "https://uneekor.com/en-us/legal/return-policy"],
+  ["Uneekor: warranty policy", "https://uneekor.com/en-us/legal/warranty-policy"],
+  ["The Golf Wire: Uneekor at the 2027 PGA Show", "https://thegolfwire.com/uneekor-returns-2027-pga-show/"],
+  ["PlayBetter: EYE MINI LITE review with older prices", "https://www.playbetter.com/blogs/golf-simulator-reviews/uneekor-eye-mini-lite-review"],
+  ["Swing Yard: EYE MINI LITE review that lists face angle", "https://swingyard.com/uneekor-eye-mini-lite-launch-monitor-review/"],
+  ["Garmin: Approach R10", "https://www.garmin.com/en-US/p/695391"]
+ ],
  "retractable-golf-simulator-screen": [
   ["SportScreen: Vanish LITE", "https://thesportscreen.com/products/vanish-lite"],
   ["SportScreen: Vanish Series", "https://thesportscreen.com/products/vanish-series-retractable-golf-enclosure"],
