@@ -115,7 +115,7 @@ Square Golf Home Edition: marked balls required. Rapsodo MLM2PRO: any, but spin 
 - Good: 19 data points from two infrared cameras, with no marked balls.
 - Watch for: It is tied to an indoor PC setup.
 - Full build, first year: $3,469 with a net, $5,838 with a screen and projector
-- Details: https://mygolfbay.com/launch-monitors/
+- Details: https://mygolfbay.com/guides/uneekor-eye-mini/
 
 ### SkyTrak ST MAX
 

@@ -3,7 +3,7 @@ import { plan, needDepth, fullDepth, FLIGHT, GAP, SWING } from '../lib/plan';
 // Every figure comes from products.ts and plan.ts, so this file can never disagree with the pages.
 const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
 const g = (slug: string) => abs(`/guides/${slug}/`), end = (s: string) => s.replace(/\.$/, '');
-const page: Record<string, string> = { r10: 'garmin-r10-golf-simulator', mlm2pro: 'rapsodo-mlm2pro', launchpro: 'bushnell-launch-pro', stmax: 'skytrak-golf-simulator', square: 'square-golf-vs-garmin-r10' };
+const page: Record<string, string> = { r10: 'garmin-r10-golf-simulator', mlm2pro: 'rapsodo-mlm2pro', launchpro: 'bushnell-launch-pro', stmax: 'skytrak-golf-simulator', square: 'square-golf-vs-garmin-r10', eyeminilite: 'uneekor-eye-mini' };
 const build = (setup: 'net' | 'screen') => plan({ ceiling: 10, width: 15, depth: 25, budget: 1e6, setup, gspro: false, hasPc: false, outdoor: false }).sort((a, b) => a.total - b.total);
 const net = build('net'), screen = build('screen'), total = (list: typeof net, m: Monitor) => usd(list.find((o) => o.monitor.id === m.id)!.total);
 const names = (f: (m: Monitor) => boolean) => monitors.filter(f).map((m) => m.name).join(', ');
