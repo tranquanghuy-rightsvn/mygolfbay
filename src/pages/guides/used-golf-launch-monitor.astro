@@ -1,0 +1,41 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Bars from '../../components/Bars.astro';
+import Buy from '../../components/Buy.astro';
+import UsedPrice from '../../components/UsedPrice.astro';
+import { usedUnits, ceiling } from '../../lib/used';
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+---
+<Guide title="Used golf launch monitor: the most you should pay" h1="Used golf launch monitor: the most you should pay, and the fees that don’t transfer" description="A used launch monitor can look 33% off and save you only 10%. Work out your top price after transfer fees, lost software and no warranty.">
+<section class="short"><h2>Short answer</h2><p>Take the <strong>cheapest new price you can find today</strong>, not the list price. Subtract 20% for the missing warranty, then any transfer fee and any software you must buy again. That is the most to pay a private seller: about <strong>$400 for a Garmin R10</strong> or <strong>$1,746 for a Bushnell Launch Pro</strong>. Above that, buy new, or buy pre-owned from the maker with a warranty.</p></section>
+<h2>Why a 33% discount can be a 10% discount</h2>
+<p>Used prices are usually compared with the list price. But launch monitors go on sale often, and a used one can come with a fee. Here is a Bushnell Launch Pro offered at $2,000, inside the $1,600 to $2,200 range we saw for used units:</p>
+<Bars items={[{ name: 'New, list price', value: 3000, note: 'What the seller compares against' }, { name: 'New, on sale', value: 2495, note: 'Bushnell’s price when we checked in December 2026' }, { name: 'Used, with the transfer fee', value: 2250, note: '$2,000 to the seller and $250 to Foresight' }]} />
+<p>Against the list price, $2,000 looks like 33% off. Against what you would really pay for a new one, you save $245, or 10%. For that you give up the warranty, the return period and the 30-day software trial.</p>
+<h2>Work out your top price</h2>
+<p>Pick a model or type your own numbers. Look up today’s new price first, because sales change.</p>
+<UsedPrice />
+<p>The 20% is our own rule, not an industry figure. Use less if the warranty passes to you or you can test the unit in person. Use more if it is old or shipped by a stranger.</p>
+<h2>Top price by model</h2>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Cheapest new price seen</th><th>Transfer fee</th><th>Most to pay used</th></tr></thead><tbody>{usedUnits.map((u) => <tr><td>{u.name}</td><td class="n">{usd(u.price)}</td><td class="n">{u.fee ? usd(u.fee) : 'None found'}</td><td class="n">{usd(ceiling(u.price, u.fee))}</td></tr>)}</tbody></table></div>
+<p>New prices were checked between December 23, 2026 and January 1, 2027. Uneekor asks the seller to pay its $100 fee. We count it because a seller may pass it on to you.</p>
+<p>The used R10s we saw were often listed at about $375 to $400. With new ones at $500, that is right at the limit. A used R10 makes sense at $350, and much less sense at $450.</p>
+<h2>What passes to you, brand by brand</h2>
+<div class="scroll"><table><thead><tr><th>Brand</th><th>To change owner</th><th>Software</th><th>Warranty</th></tr></thead><tbody><tr><td>Garmin</td><td>The seller removes it from their account</td><td>You buy your own Garmin Golf plan if you want courses</td><td>Stays with the first buyer, according to a Garmin forum reply</td></tr><tr><td>FlightScope</td><td>Email the serial number to check the owner</td><td>The included E6 license does not pass to you</td><td>What is left passes to you</td></tr><tr><td>Uneekor</td><td>The seller starts the transfer. $100</td><td>Time left on a plan can pass to you with the unit</td><td>Does not pass to you</td></tr><tr><td>Bushnell Launch Pro</td><td>You open a ticket with Foresight. $250</td><td>Does not pass to you</td><td>Ask Bushnell</td></tr><tr><td>Foresight GC3</td><td>You open a ticket. $500</td><td>Does not pass to you, including FSX licenses</td><td>Ask Foresight</td></tr><tr><td>SkyTrak</td><td>The seller detaches it from their account</td><td>You buy your own membership</td><td>Does not pass to you</td></tr><tr><td>Rapsodo</td><td>Contact support with the serial number</td><td>You buy your own. The free trial may already be used</td><td>Ask Rapsodo</td></tr></tbody></table></div>
+<p>Some guides still give $199 or $500 for a Launch Pro transfer. Foresight’s help center now lists $250. It waives the fee if you already own a Foresight launch monitor, or have spent more than the fee with the company.</p>
+<h2>Two claims to be careful with</h2>
+<ul class="tiles"><li><strong>“Lifetime software included”</strong> On a used GC3, this is often the main selling point. Foresight says its software licenses cannot be transferred. If the seller offers a login instead, Foresight does not support that.</li><li><strong>“No subscription needed”</strong> This may be true for basic data only. On a Launch Pro, club data needs a plan at $199 a year. See <a href="/guides/bushnell-launch-pro/">what each Launch Pro plan unlocks</a>.</li></ul>
+<h2>When the maker’s pre-owned unit wins</h2>
+<p>A private seller is not only competing with new units. SkyTrak sells certified pre-owned ones with a 90-day warranty. Its store listings showed the ST MAX at $995 and at $1,195, while new ones were $1,695.</p>
+<p>So use the pre-owned price as your starting point. At $995, a private ST MAX is worth about $796 at most. A private seller asking $1,100 may sound fair next to the new price, and still be a poor deal. You also need your own membership to play courses, so check <a href="/guides/skytrak-golf-simulator/">what SkyTrak’s plans cost and include</a>.</p>
+<p>The same test can rule out a pre-owned unit. Stores listed certified GC3s from $3,999.99 to $5,999, while sale versions of a new GC3 were advertised from $3,999. Compare what each includes before you assume that pre-owned is cheaper.</p>
+<h2>When used is worth it</h2>
+<ul class="tiles"><li><strong>You can test it in person</strong> Seeing it read real shots removes the biggest risk.</li><li><strong>The warranty passes to you</strong> A recent Mevo Gen2 with months of cover left can justify a smaller margin.</li><li><strong>You already own a Foresight unit</strong> The transfer fee is waived.</li><li><strong>The new model is not on sale</strong> The gap is wider then. Check again on the day you buy.</li></ul>
+<h2>When to skip it</h2>
+<ul class="tiles"><li><strong>The saving is under about $100</strong> One failed battery or a missing part can wipe it out.</li><li><strong>The seller cannot release the account</strong> You may not be able to register it.</li><li><strong>It needs a plan you would not have paid for</strong> A cheap unit with a costly plan is not cheap. Compare <a href="/guides/golf-simulator-software/">what each program costs over three years</a>.</li></ul>
+<p>If your top price is under $500, also look at <a href="/guides/best-budget-golf-simulator/">complete new setups under $1,500</a>.</p>
+<h2>Before you pay</h2>
+<ol class="steps"><li><strong>Get the serial number.</strong> Ask the maker who it is registered to and whether it was reported lost or stolen.</li><li><strong>Ask for the release in writing.</strong> The seller should remove the unit from their account before you pay in full.</li><li><strong>Watch it work.</strong> Meet in person, or ask for a live video of real shots with a full battery.</li><li><strong>Check the lens and the battery.</strong> Look for cracks, scratches and a charge that drops fast.</li><li><strong>Count the parts.</strong> Charger, case, stand, cables and any stickers or marked balls.</li><li><strong>Pay with buyer protection.</strong> Do not use a wire transfer, gift cards or crypto with someone you do not know.</li></ol>
+<h2>If new turns out to be the better deal</h2>
+<p>The Garmin R10 is where this happens most. Garmin had it at $499.99 on January 1, 2027, against a regular price of $599.99.</p><p><Buy id="r10" /></p>
+</Guide>

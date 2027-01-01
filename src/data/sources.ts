@@ -234,6 +234,23 @@ export const sources: Record<string, [string, string][]> = {
   ["National Club Golfer: Square Golf Omni review", "https://www.nationalclubgolfer.com/us/reviews/launch-monitors/square-golf-omni-launch-monitor-review/"],
   ["Garmin: Approach R10", "https://www.garmin.com/en-US/p/695391"]
  ],
+ "used-golf-launch-monitor": [
+  ["Foresight Sports: how to transfer device ownership", "https://help.foresightsports.com/hc/en-us/articles/44573547487763-How-to-Transfer-Device-Ownership"],
+  ["Golf Simulator Source: Foresight transfer fees and software rules", "https://golfsimulatorsource.com/foresight-plus-explained/"],
+  ["Uneekor: transferring a unit and its subscription", "https://uneekor.com/en-us/help-center/user-account-license-and-subscription/can-i-transfer-my-subscription-to-a-new-owner"],
+  ["Uneekor: terms, transfer of license", "https://uneekor.com/en-us/legal/terms-and-conditions"],
+  ["Uneekor: warranty policy", "https://uneekor.com/en-us/legal/warranty-policy"],
+  ["FlightScope: FAQ, buying second-hand", "https://flightscope.com/pages/faq"],
+  ["SkyTrak: detaching a unit from an account", "https://resources.skytrakgolf.com/detach-skytrak-launch-monitor-from-an-account"],
+  ["SkyTrak: warranty terms", "https://www.skytrakgolf.com/pages/warranty-end-user-license-agreement-eula"],
+  ["SkyTrak: certified pre-owned units", "https://www.skytrakgolf.com/collections/skytrak-certified-pre-owned"],
+  ["Garmin Forums: transferring an Approach R10", "https://forums.garmin.com/outdoor-recreation/golf/f/approach-r10/418082/how-do-i-transfer-ownership"],
+  ["Garmin: Approach R10 price", "https://www.garmin.com/en-US/p/695391"],
+  ["Rapsodo: golf FAQ", "https://rapsodo.com/pages/frequently-asked-golf-questions-faq"],
+  ["Bushnell: Launch Pro", "https://www.bushnellgolf.com/products/launch-monitors/launch-pro/"],
+  ["My Golf Simulator: used Launch Pro prices", "https://mygolfsimulator.com/bushnell-launch-pro-review/"],
+  ["PlayBetter: certified pre-owned GC3", "https://www.playbetter.com/products/foresight-gc3-with-link-used-refurbished"]
+ ],
  "uneekor-eye-mini": [
   ["Uneekor: EYE MINI", "https://uneekor.com/en-us/products/eye-mini-standalone"],
   ["Uneekor: EYE MINI LITE", "https://uneekor.com/en-us/products/eye-mini-lite-standalone"],

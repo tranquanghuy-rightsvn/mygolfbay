@@ -11,6 +11,7 @@ export const guides = [
   { slug: 'golf-net-with-mat', title: 'Golf net with mat', text: 'Nets compared by size, weight and price, with the space you need.' },
   { slug: 'golf-simulator-software', title: 'Golf simulator software', text: 'GSPro, E6 and Awesome Golf by price, courses and device.' },
   { slug: 'golf-impact-screen', title: 'Golf impact screen guide', text: 'Materials, bounce-back and the gap behind it.' },
+  { slug: 'used-golf-launch-monitor', title: 'Used golf launch monitors', text: 'The most to pay, with transfer fees and lost software counted.' },
   { slug: 'best-portable-golf-launch-monitor', title: 'Best portable golf launch monitor and simulator', text: 'Weight, battery and yearly cost for range and home.' },
   { slug: 'garmin-r10-golf-simulator', title: 'Garmin R10 golf simulator', text: 'Space, setup steps and what a full build costs.' },
   { slug: 'rapsodo-mlm2pro', title: 'Rapsodo MLM2PRO', text: 'What works without a membership, and what does not.' },
