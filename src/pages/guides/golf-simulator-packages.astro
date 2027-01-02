@@ -1,0 +1,48 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import Bars from '../../components/Bars.astro';
+import Buy from '../../components/Buy.astro';
+import BundleCheck from '../../components/BundleCheck.astro';
+import { packs, saved, STUDIO } from '../../lib/bundle';
+const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+---
+<Guide title="Home golf simulator packages: does the bundle really save money?" description="We priced home golf simulator packages against the same parts sold alone. Most saved $0 on the launch monitor. See where the real discount is.">
+<section class="short"><h2>Short answer</h2><p>Often not in the way the sale banner suggests. At PlayBetter, 13 of the 16 packages we matched cost <strong>the same as the launch monitor plus the studio kit</strong>, each bought alone. The real discount is inside the studio kit: the screen, frame, mat and projector. So buy those together, and buy the launch monitor wherever it is cheapest. SkyTrak packages were the main exception.</p></section>
+<h2>The same parts, bought together and apart</h2>
+<p>PlayBetter sells its 10 ft SimStudio COMPLETE kit without a launch monitor for {usd(STUDIO)}. It includes the enclosure, screen, 5 x 5 ft mat, turf, side barriers and a projector. That makes a fair test possible: add the launch monitor’s own price, then compare with the package.</p>
+<div class="scroll"><table><thead><tr><th>Launch monitor</th><th>Alone</th><th>Alone + {usd(STUDIO)} kit</th><th>Package</th><th>Package saves</th></tr></thead><tbody>{packs.map((p) => <tr><td>{p.name}</td><td class="n">{usd(p.alone)}</td><td class="n">{usd(p.alone + STUDIO)}</td><td class="n">{usd(p.pack)}</td><td class="n"><strong>{usd(saved(p.pack, p.alone, STUDIO))}</strong></td></tr>)}</tbody></table></div>
+<p>Prices are from January 2, 2027, before tax. The other matches were the Swing Caddie SC4, Rapsodo MLM2XPRO and five Foresight units. All seven came out within $1.</p>
+<p>The Uneekor EYE MINI LITE is the odd one. Its $4,494 package saves $756 against PlayBetter’s own $2,750 price for the unit. But Uneekor sells the same unit for $1,999, and against that price the package saves nothing.</p>
+<h2>Where the discount really is</h2>
+<p>PlayBetter sells the studio in three levels. These are the starting prices, so look at what each extra $500 buys:</p>
+<Bars items={[{ name: 'BYO', value: 1495, note: 'Enclosure, impact screen and frame' }, { name: 'ESSENTIALS', value: 1995, note: 'Adds a 5 x 5 ft mat and an Optoma ZW351ST projector' }, { name: 'COMPLETE', value: 2495, note: 'Adds turf and side barriers, and lists a “premium” mat' }]} />
+<p>The step from BYO to ESSENTIALS is the best deal we found. Another store sells the ZW351ST projector alone for $899. Here you get it with a mat for $500.</p>
+<p>This means you do not lose the discount if you already own a launch monitor, or find one on sale. A $350 R10 from <a href="/guides/used-golf-launch-monitor/">a used seller who passes our price test</a> plus the {usd(STUDIO)} kit is $2,845. That is $150 less than the R10 package.</p>
+<h2>Check how the “you save” figure is made</h2>
+<p>Shop Indoor Golf shows a parts list beside its package prices. That is helpful, and more than most stores do. But one line needs a closer look.</p>
+<p>The list counts a SIG8 enclosure at $1,349.99 and its SIGPRO Premium screen at another $439.99. On the enclosure’s own page, that same screen is marked “Included” at $1,349.99. If you bought the parts apart, you would not need to pay for the screen again. Here is the sum without it:</p>
+<div class="scroll"><table><thead><tr><th>SIG8 package</th><th>Package price</th><th>Saving shown</th><th>Parts without the extra screen</th><th>Saving we get</th></tr></thead><tbody><tr><td>Garmin R10</td><td class="n">$3,129.99</td><td class="n">$409.96</td><td class="n">$3,099.96</td><td class="n"><strong>None. $30.03 more</strong></td></tr><tr><td>Square Golf</td><td class="n">$3,199.99</td><td class="n">$539.96</td><td class="n">$3,299.96</td><td class="n"><strong>$99.97</strong></td></tr><tr><td>SkyTrak ST MAX</td><td class="n">$3,795</td><td class="n">$939.95</td><td class="n">$4,294.96</td><td class="n"><strong>$499.96</strong></td></tr></tbody></table></div>
+<p>The ST MAX package is still a good discount. The R10 one is not. The store calls these figures example pricing, and they change with the options you pick.</p>
+<p>About $700 of each package is a turf landing pad for the floor inside the enclosure. If you have carpet or spare turf, buying the parts apart lets you skip it.</p>
+<h2>Check your own package</h2>
+<p>The form starts with the Shop Indoor Golf R10 package and a projector. Replace the numbers with yours. Use today’s price for each part, not the crossed-out one.</p>
+<BundleCheck />
+<h2>Two similar prices, one missing projector</h2>
+<p>The R10 package costs $2,994.99 at PlayBetter and $3,129.99 at Shop Indoor Golf. They look $135 apart. But the second one comes with “No Projector” selected. Add the $899 ZW351ST and it reaches $4,028.99, a gap of $1,034.</p>
+<p>The sizes, screens and mats differ too, so this is not a verdict on quality. It shows why you should compare parts lists first. Look for these:</p>
+<ul class="tiles"><li><strong>Projector</strong> Check the exact model. Then see <a href="/guides/best-projector-for-golf-simulator/">if it can fill the screen from where you will mount it</a>.</li><li><strong>Projector mount</strong> Ask if it is for the floor or the ceiling, or not included at all.</li><li><strong>Computer or tablet</strong> Neither store’s parts list includes one. We allow $1,000 for a gaming PC.</li><li><strong>Software</strong> A trial is not a plan. Check <a href="/guides/golf-simulator-software/">what each program costs over three years</a>.</li><li><strong>Side protection</strong> Side barriers or nets may be an extra.</li><li><strong>Mat thickness and size</strong> “Hitting mat” can mean a thin 5 x 5 ft mat or a $1,000 one.</li></ul>
+<h2>When a package is the better buy</h2>
+<ul class="tiles"><li><strong>You want a SkyTrak</strong> The ST MAX and ST PRO packages were cheaper than their parts. The ST MAX one also lists a protective case and a year of course play. Compare <a href="/guides/skytrak-golf-simulator/">what SkyTrak’s plans include after that</a>.</li><li><strong>You want one seller to call</strong> The frame, screen and projector are chosen to work together.</li><li><strong>The price is the same anyway</strong> If the package saves $0, it costs you nothing extra either.</li></ul>
+<h2>When to buy the parts apart</h2>
+<ul class="tiles"><li><strong>You already own the launch monitor</strong> Buy the studio kit alone.</li><li><strong>The monitor is cheaper elsewhere</strong> Every dollar off is yours to keep.</li><li><strong>You do not need every part</strong> A net and a TV can replace the screen and projector. See <a href="/guides/best-budget-golf-simulator/">what fits under $1,500</a>.</li><li><strong>Your room is an unusual size</strong> Check <a href="/guides/golf-simulator-enclosure/">the room each enclosure needs</a> before you pay for a fixed kit.</li></ul>
+<h2>A wrong size costs at least 15%</h2>
+<p>Both stores advertise 30-day returns, but you pay the return shipping on a studio kit. Shop Indoor Golf takes a 15% restocking fee on all returns and wants the item unused. PlayBetter’s policy sets a minimum of 15% for large items such as SimStudio.</p>
+<p>On a {usd(STUDIO)} kit, 15% is about $374. That is more than most of these packages save. Measure first, and <a href="/guides/golf-simulator-bay/">draw the bay with swing room and the gap behind the screen</a>.</p>
+<h2>How to compare in five steps</h2>
+<ol class="steps"><li><strong>Ignore the crossed-out price.</strong> Write down what you would pay today.</li><li><strong>Price the launch monitor alone.</strong> Check the maker and two stores.</li><li><strong>Subtract it from the package.</strong> What is left is the real price of the studio kit.</li><li><strong>Look for the same kit without a monitor.</strong> If it costs the same, buy the monitor anywhere.</li><li><strong>Add what is missing.</strong> Count the projector, mount, computer, software and tax.</li></ol>
+<h2>How we checked</h2>
+<p>We read store prices on January 2, 2027. We did not buy or test these packages. We compared 10 ft kits at PlayBetter and SIG8 kits at Shop Indoor Golf. Both stores were running sales, so the sums can change.</p>
+<p>SimCosts reached a different answer in December 2026: its packages beat a self-built bay by $590 to $2,046. Its build used different and often dearer parts, such as a $766 mat. Both results can be true. A package is cheaper than a better self-built bay, but often no cheaper than its own parts.</p>
+<h2>If you buy the monitor on its own</h2>
+<p>The Garmin R10 is the cheapest unit in our table. The R10 package saved nothing at either store, so it is an easy one to buy separately.</p><p><Buy id="r10" /></p>
+</Guide>

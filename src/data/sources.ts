@@ -234,6 +234,21 @@ export const sources: Record<string, [string, string][]> = {
   ["National Club Golfer: Square Golf Omni review", "https://www.nationalclubgolfer.com/us/reviews/launch-monitors/square-golf-omni-launch-monitor-review/"],
   ["Garmin: Approach R10", "https://www.garmin.com/en-US/p/695391"]
  ],
+ "golf-simulator-packages": [
+  ["PlayBetter: studio packages and prices", "https://www.playbetter.com/collections/home-golf-simulator-studio-packages"],
+  ["PlayBetter: SimStudio COMPLETE without a launch monitor", "https://www.playbetter.com/products/playbetter-simstudio-home-golf-simulator-package"],
+  ["PlayBetter: SimStudio ESSENTIALS", "https://www.playbetter.com/products/playbetter-simstudio-essentials-golf-simulator-studio-package"],
+  ["PlayBetter: SimStudio BYO", "https://www.playbetter.com/products/playbetter-simstudio-byo-home-golf-studio-package"],
+  ["PlayBetter: launch monitor prices", "https://www.playbetter.com/collections/golf-launch-monitors"],
+  ["PlayBetter: return policy", "https://www.playbetter.com/pages/return-policy"],
+  ["Shop Indoor Golf: Garmin R10 SIG package", "https://shopindoorgolf.com/products/garmin-approach-r10-golf-simulator-package"],
+  ["Shop Indoor Golf: Square Golf SIG package", "https://shopindoorgolf.com/products/square-golf-golf-simulator-package"],
+  ["Shop Indoor Golf: SkyTrak ST MAX SIG package", "https://shopindoorgolf.com/products/skytrak-st-max-golf-simulator-package"],
+  ["Shop Indoor Golf: SIG8 enclosure, screen included", "https://shopindoorgolf.com/products/sig8-golf-simulator-enclosure"],
+  ["Shop Indoor Golf: refund policy", "https://shopindoorgolf.com/policies/refund-policy"],
+  ["Uneekor: EYE MINI LITE price", "https://uneekor.com/en-us/products/eye-mini-lite-standalone"],
+  ["SimCosts: packages against an itemized build", "https://simcosts.com/roundups/best-golf-simulators-for-home"]
+ ],
  "used-golf-launch-monitor": [
   ["Foresight Sports: how to transfer device ownership", "https://help.foresightsports.com/hc/en-us/articles/44573547487763-How-to-Transfer-Device-Ownership"],
   ["Golf Simulator Source: Foresight transfer fees and software rules", "https://golfsimulatorsource.com/foresight-plus-explained/"],

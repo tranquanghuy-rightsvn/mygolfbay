@@ -14,4 +14,5 @@ export const GUIDE_DATES: Record<string, { published: string; checked: string; l
   'retractable-golf-simulator-screen': { published: '2026-12-30', checked: '2026-12-30', label: 'December 30, 2026' },
   'uneekor-eye-mini': { published: '2026-12-31', checked: '2026-12-31', label: 'December 31, 2026' },
   'used-golf-launch-monitor': { published: '2027-01-01', checked: '2027-01-01', label: 'January 1, 2027' },
+  'golf-simulator-packages': { published: '2027-01-02', checked: '2027-01-02', label: 'January 2, 2027' },
 };
